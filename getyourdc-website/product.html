@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — getyourDC</title>
+  <meta name="description" content="Independent Indian streetwear built around 240–380 GSM heavyweight fabrics and quiet, enduring silhouettes." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-[1440px] mx-auto px-5 md:px-10 py-10 md:py-16">
+    <nav class="text-[12px] text-muted mb-8 flex items-center gap-2">
+      <a href="index.html" class="hover:text-ink">Home</a> /
+      <a href="shop.html" class="hover:text-ink">Drop 04</a> /
+      <span id="pdp-breadcrumb" class="text-ink">Product</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-7">
+        <div class="aspect-[4/5] w-full bg-stone overflow-hidden border border-hairline">
+          <img id="pdp-image" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+        <div>
+          <p id="pdp-tag" class="text-[11px] uppercase tracking-[0.16em] text-olive mb-2"></p>
+          <h1 id="pdp-title" class="font-display text-3xl md:text-4xl font-medium tracking-[-0.025em]"></h1>
+          <p id="pdp-fabric" class="text-[13px] text-muted mt-1.5"></p>
+          <div id="pdp-price" class="font-display text-2xl font-medium mt-4 tabular-nums"></div>
+          <p class="text-[11px] text-muted mt-1">Inclusive of all taxes · Free shipping over ₹1,499</p>
+        </div>
+
+        <p id="pdp-desc" class="text-[14px] text-ink/85 leading-relaxed"></p>
+
+        <!-- Colorway Switcher (when sibling colorways exist) -->
+        <div id="pdp-colorways-wrap" class="hidden">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-muted mb-2.5">Colorway</p>
+          <div id="pdp-colorways" class="flex items-center gap-3"></div>
+        </div>
+
+        <!-- Size Selector + Live Stock Indicator -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-muted">Select Size · <span id="pdp-stock-hint" class="text-olive normal-case tracking-normal font-medium"></span></span>
+            <a href="size-guide.html" class="text-[12px] underline underline-offset-2 text-ink hover:text-olive">Size Guide</a>
+          </div>
+          <div id="pdp-sizes" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="flex gap-3 pt-1">
+          <button id="pdp-add-btn" type="button" class="flex-1 bg-olive hover:bg-olive-dark text-alabaster py-4 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors">
+            Add to Bag
+          </button>
+          <button id="pdp-wish-btn" type="button" class="border border-hairline hover:border-ink px-5 flex items-center justify-center transition-colors" aria-label="Save to Wishlist">
+            <i data-lucide="heart" class="w-5 h-5 stroke-[1.6]"></i>
+          </button>
+        </div>
+
+        <!-- 6-Digit Indian Pincode & COD Checker -->
+        <div class="border border-hairline p-4 bg-stone/40">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-muted mb-2.5">Check Delivery & COD</p>
+          <div class="flex gap-2">
+            <input id="pdp-pin-input" type="text" maxlength="6" placeholder="Enter 6-digit Pincode (e.g. 400001)" class="flex-1 bg-alabaster border border-hairline px-3 py-2 text-[13px] focus:outline-none focus:border-ink" />
+            <button id="pdp-pin-btn" type="button" class="border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.12em] hover:bg-ink hover:text-alabaster transition-colors">Check</button>
+          </div>
+          <p id="pdp-pin-result" class="hidden mt-2.5 text-[12px]"></p>
+        </div>
+
+        <!-- Expandable Craft, Fit & Return Accordions -->
+        <div class="divide-y divide-hairline border-t border-b border-hairline text-[13px]">
+          <details class="py-3.5" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none font-medium">
+              <span>Fabric & Care</span>
+              <span class="acc-plus text-lg text-muted">+</span>
+            </summary>
+            <p class="text-muted mt-2 leading-relaxed">Pre-shrunk, bio-washed heavyweight fabric. Machine wash cold inside-out with mild detergent. Dry flat in shade; do not tumble dry.</p>
+          </details>
+          <details class="py-3.5">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-medium">
+              <span>Shipping & 14-Day Returns</span>
+              <span class="acc-plus text-lg text-muted">+</span>
+            </summary>
+            <p class="text-muted mt-2 leading-relaxed">Dispatched from Mumbai within 24 hours via BlueDart Air & Delhivery. Complimentary express shipping above ₹1,499 and hassle-free 7–14 day exchanges.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <section class="border-t border-hairline mt-20 pt-14">
+      <h2 class="font-display text-2xl font-medium mb-8">More from Drop 04</h2>
+      <div id="pdp-related" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"></div>
+    </section>
+  </main>
+
+  <!-- Sticky Mobile Quick-Buy Bar (above bottom nav) -->
+  <div class="md:hidden fixed bottom-14 inset-x-0 z-30 bg-alabaster/95 backdrop-blur-md border-t border-hairline px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <p id="mob-pdp-title" class="text-[12px] font-medium truncate"></p>
+      <p id="mob-pdp-price" class="text-[12px] text-muted tabular-nums"></p>
+    </div>
+    <button id="mob-pdp-add" type="button" class="bg-olive text-alabaster px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] shrink-0">Add to Bag</button>
+  </div>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    DCStore.mountLayout('shop');
+    const params = new URLSearchParams(window.location.search);
+    const pid = params.get('id') || DCStore.state.products[0].id;
+    const product = DCStore.state.products.find(p => p.id === pid) || DCStore.state.products[0];
+    let selectedSize = product.sizes.find(sz => (product.stock?.[sz] ?? 0) > 0) || 'M';
+
+    document.title = `${product.name} — getyourDC`;
+    document.getElementById('pdp-breadcrumb').textContent = `${product.name} — ${product.color}`;
+    document.getElementById('pdp-image').src = product.image;
+    document.getElementById('pdp-image').alt = product.name;
+    document.getElementById('pdp-tag').textContent = product.tag || 'Drop 04';
+    document.getElementById('pdp-title').textContent = `${product.name} — ${product.color}`;
+    document.getElementById('pdp-fabric').textContent = product.fabric;
+    document.getElementById('pdp-price').innerHTML = product.compareAt
+      ? `${DCStore.formatINR(product.price)} <span class="text-[15px] text-muted line-through font-normal ml-2">${DCStore.formatINR(product.compareAt)}</span>`
+      : DCStore.formatINR(product.price);
+    document.getElementById('pdp-desc').textContent = product.description;
+
+    document.getElementById('mob-pdp-title').textContent = `${product.name} (${product.color})`;
+    document.getElementById('mob-pdp-price').textContent = DCStore.formatINR(product.price);
+
+    // Sibling colorways (same product name, different color)
+    const siblings = DCStore.state.products.filter(p => p.name === product.name);
+    if (siblings.length > 1) {
+      document.getElementById('pdp-colorways-wrap').classList.remove('hidden');
+      document.getElementById('pdp-colorways').innerHTML = siblings.map(s => `
+        <a href="product.html?id=${s.id}" class="inline-flex items-center gap-2 px-3 py-1.5 border text-[12px] ${s.id === product.id ? 'border-ink bg-stone/70 font-medium' : 'border-hairline hover:border-ink'}">
+          <span class="w-3 h-3 rounded-full border border-ink/25" style="background-color:${s.colorHex || '#161614'}"></span>
+          <span>${s.color}</span>
+        </a>`).join('');
+    }
+
+    function renderSizes() {
+      const qty = product.stock?.[selectedSize] ?? 0;
+      document.getElementById('pdp-stock-hint').textContent = qty <= 5 ? `Only ${qty} left in ${selectedSize}` : `In stock (${qty} ready)`;
+      document.getElementById('pdp-sizes').innerHTML = product.sizes.map(sz => {
+        const oos = (product.stock?.[sz] ?? 0) <= 0;
+        const active = sz === selectedSize && !oos;
+        return `<button type="button" data-sz="${sz}" ${oos ? 'disabled' : ''} class="py-3 text-[12px] font-medium border transition-colors ${oos ? 'border-hairline text-muted/40 line-through cursor-not-allowed' : active ? 'border-ink bg-ink text-alabaster' : 'border-hairline hover:border-ink'}">${sz}</button>`;
+      }).join('');
+    }
+    renderSizes();
+
+    document.getElementById('pdp-sizes').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sz]');
+      if (!btn || btn.disabled) return;
+      selectedSize = btn.dataset.sz;
+      renderSizes();
+    });
+
+    const addHandler = () => DCStore.addToBag(product.id, selectedSize, true);
+    document.getElementById('pdp-add-btn').addEventListener('click', addHandler);
+    document.getElementById('mob-pdp-add').addEventListener('click', addHandler);
+
+    function syncWishBtn() {
+      const wished = DCStore.isWished(product.id);
+      const icon = document.querySelector('#pdp-wish-btn svg, #pdp-wish-btn i');
+      if (icon) icon.classList.toggle('fill-ink', wished);
+    }
+    syncWishBtn();
+    document.getElementById('pdp-wish-btn').addEventListener('click', () => {
+      DCStore.toggleWishlist(product.id);
+      syncWishBtn();
+    });
+
+    document.getElementById('pdp-pin-btn').addEventListener('click', () => {
+      const val = document.getElementById('pdp-pin-input').value.trim();
+      const res = document.getElementById('pdp-pin-result');
+      res.classList.remove('hidden');
+      if (!/^[1-9][0-9]{5}$/.test(val)) {
+        res.textContent = 'Please enter a valid 6-digit Indian pincode.';
+        res.className = 'mt-2.5 text-[12px] text-red-700';
+      } else {
+        res.textContent = `✓ Deliverable to ${val} · Express 2–4 Days · Cash on Delivery Available`;
+        res.className = 'mt-2.5 text-[12px] text-olive';
+      }
+    });
+
+    document.getElementById('pdp-related').innerHTML = DCStore.state.products
+      .filter(p => p.id !== product.id)
+      .slice(0, 3)
+      .map(p => DCStore.renderProductCard(p))
+      .join('');
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

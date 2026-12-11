@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Express Checkout — getyourDC</title>
+  <meta name="description" content="Independent Indian streetwear built around 240–380 GSM heavyweight fabrics and quiet, enduring silhouettes." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-[1100px] mx-auto px-5 md:px-10 py-12 md:py-16">
+    <div id="checkout-flow" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-7">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1">1-Step Express Checkout</p>
+        <h1 class="font-display text-3xl font-medium tracking-[-0.025em] mb-8">Contact, Delivery & Payment</h1>
+
+        <form id="checkout-form" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1.5">Full Name</label>
+              <input id="co-name" type="text" required class="w-full bg-white/60 border border-hairline px-3.5 py-2.5 text-[13px] focus:outline-none focus:border-ink" />
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1.5">Phone</label>
+              <input id="co-phone" type="tel" required class="w-full bg-white/60 border border-hairline px-3.5 py-2.5 text-[13px] focus:outline-none focus:border-ink" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1.5">Delivery Address</label>
+            <input id="co-address" type="text" required class="w-full bg-white/60 border border-hairline px-3.5 py-2.5 text-[13px] focus:outline-none focus:border-ink" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1.5">City</label>
+              <input id="co-city" type="text" required class="w-full bg-white/60 border border-hairline px-3.5 py-2.5 text-[13px] focus:outline-none focus:border-ink" />
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1.5">Pincode</label>
+              <input id="co-pin" type="text" maxlength="6" required class="w-full bg-white/60 border border-hairline px-3.5 py-2.5 text-[13px] focus:outline-none focus:border-ink" />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-2.5">Payment Method (Razorpay Sandbox)</label>
+            <div class="space-y-2.5 text-[13px]">
+              <label class="flex items-center justify-between border border-ink bg-stone/50 px-4 py-3.5 cursor-pointer">
+                <span class="flex items-center gap-3"><input type="radio" name="co-pay" value="UPI (Razorpay)" checked class="accent-olive" /> <strong>One-Tap UPI</strong> (GPay, PhonePe, Paytm)</span>
+                <span class="text-[11px] text-olive uppercase tracking-wider">Instant</span>
+              </label>
+              <label class="flex items-center justify-between border border-hairline px-4 py-3.5 cursor-pointer">
+                <span class="flex items-center gap-3"><input type="radio" name="co-pay" value="Card" class="accent-olive" /> Credit / Debit Card (Visa, RuPay, Mastercard)</span>
+              </label>
+              <label class="flex items-center justify-between border border-hairline px-4 py-3.5 cursor-pointer">
+                <span class="flex items-center gap-3"><input type="radio" name="co-pay" value="COD" class="accent-olive" /> Cash on Delivery (COD)</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-olive hover:bg-olive-dark text-alabaster py-4 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors">
+            Place Order — <span id="co-btn-total">₹0</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="border border-hairline p-6 bg-white/50 space-y-4">
+          <h2 class="font-display text-lg font-medium">Order Summary</h2>
+          <div id="co-items" class="divide-y divide-hairline text-[13px]"></div>
+          <div class="space-y-1.5 text-[13px] pt-3 border-t border-hairline">
+            <div class="flex justify-between text-muted"><span>Subtotal</span><span id="co-sub" class="tabular-nums">₹0</span></div>
+            <div class="flex justify-between text-muted"><span>Discounts</span><span id="co-disc" class="text-olive tabular-nums">−₹0</span></div>
+            <div class="flex justify-between text-muted"><span>Shipping</span><span id="co-ship">FREE</span></div>
+            <div class="flex justify-between font-medium text-[15px] pt-2 border-t border-hairline"><span>Total</span><span id="co-tot" class="tabular-nums">₹0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Confirmation Receipt -->
+    <div id="co-confirmation" class="hidden max-w-xl mx-auto border border-hairline bg-white/70 p-8 text-center space-y-5">
+      <div class="w-12 h-12 rounded-full bg-olive text-alabaster flex items-center justify-center mx-auto">
+        <i data-lucide="check" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1">Order Confirmed</p>
+        <h2 id="conf-id" class="font-display text-3xl font-medium"></h2>
+      </div>
+      <p id="conf-details" class="text-[14px] text-muted leading-relaxed"></p>
+      <div class="flex flex-wrap justify-center gap-3 pt-3">
+        <a href="account.html" class="bg-olive text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.14em]">Track in My Orders</a>
+        <a href="shop.html" class="border border-ink px-6 py-3 text-[11px] uppercase tracking-[0.14em] hover:bg-stone">Continue Shopping</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    DCStore.mountLayout('checkout');
+
+    // Auto-fill from saved profile
+    const prof = DCStore.state.userProfile || {};
+    document.getElementById('co-name').value = prof.name || '';
+    document.getElementById('co-phone').value = prof.phone || '';
+    document.getElementById('co-address').value = prof.address || '';
+    document.getElementById('co-city').value = prof.city || '';
+    document.getElementById('co-pin').value = prof.pin || '';
+
+    const { subtotal, bundleDiscount, promoDiscount, shipping, finalTotal } = DCStore.calculateBagTotals();
+    document.getElementById('co-sub').textContent = DCStore.formatINR(subtotal);
+    document.getElementById('co-disc').textContent = `−${DCStore.formatINR(bundleDiscount + promoDiscount)}`;
+    document.getElementById('co-ship').textContent = shipping === 0 ? 'FREE' : DCStore.formatINR(shipping);
+    document.getElementById('co-tot').textContent = DCStore.formatINR(finalTotal);
+    document.getElementById('co-btn-total').textContent = DCStore.formatINR(finalTotal);
+
+    document.getElementById('co-items').innerHTML = DCStore.state.bag.length
+      ? DCStore.state.bag.map(i => {
+          const p = DCStore.state.products.find(x => x.id === i.productId);
+          return p ? `<div class="py-2.5 flex justify-between"><span>${p.name} (${i.size} ×${i.qty})</span><span class="tabular-nums">${DCStore.formatINR(p.price * i.qty)}</span></div>` : '';
+        }).join('')
+      : '<p class="py-4 text-muted">Your bag is empty. <a href="shop.html" class="underline text-ink">Add items first</a>.</p>';
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!DCStore.state.bag.length) {
+        DCStore.showToast('Add at least one item to your bag first.');
+        return;
+      }
+      const name = document.getElementById('co-name').value.trim();
+      const city = document.getElementById('co-city').value.trim();
+      const payment = document.querySelector('input[name="co-pay"]:checked').value;
+      const itemsStr = DCStore.state.bag.map(i => {
+        const p = DCStore.state.products.find(x => x.id === i.productId);
+        return p ? `${p.name} (${i.size} ×${i.qty})` : '';
+      }).filter(Boolean).join(', ');
+
+      const newId = `DC-${4093 + DCStore.state.orders.length}`;
+      const awb = `BD${Math.floor(10000000 + Math.random() * 89999999)}IN`;
+      DCStore.state.orders.unshift({
+        id: newId, customer: name, city, items: itemsStr, payment, total: finalTotal,
+        status: 'Confirmed', courier: 'BlueDart Air', awb,
+        date: new Date().toLocaleDateString('en-IN', { month: 'short', day: '2-digit', year: 'numeric' })
+      });
+      DCStore.state.customers.unshift({
+        name, email: `${name.toLowerCase().replace(/\s+/g, '.')}@customer.in`,
+        city, orders: 1, spend: finalTotal, segment: 'New'
+      });
+      DCStore.state.bag = [];
+      DCStore.state.appliedCouponCode = null;
+      DCStore.logActivity('Storefront', `New Order ${newId} (${DCStore.formatINR(finalTotal)}) placed by ${name} via ${payment}.`);
+      DCStore.save();
+      DCStore.updateHeaderBadges();
+
+      document.getElementById('checkout-flow').classList.add('hidden');
+      document.getElementById('co-confirmation').classList.remove('hidden');
+      document.getElementById('conf-id').textContent = `Order #${newId}`;
+      document.getElementById('conf-details').textContent = `Thank you, ${name}. Your order (${itemsStr}) totaling ${DCStore.formatINR(finalTotal)} via ${payment} is confirmed and synced live with Admin Studio. AWB: ${awb}.`;
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

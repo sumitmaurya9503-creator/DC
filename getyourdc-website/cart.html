@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Bag — getyourDC</title>
+  <meta name="description" content="Independent Indian streetwear built around 240–380 GSM heavyweight fabrics and quiet, enduring silhouettes." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-[1200px] mx-auto px-5 md:px-10 py-12 md:py-16">
+    <h1 class="font-display text-3xl md:text-4xl font-medium tracking-[-0.025em] mb-8">Shopping Bag</h1>
+
+    <div id="cart-empty" class="hidden py-20 text-center border border-hairline">
+      <p class="font-display text-xl mb-2">Your bag is currently empty</p>
+      <p class="text-[13px] text-muted mb-6">Explore Drop 04 heavyweight tees, cargos, and hoodies.</p>
+      <a href="shop.html" class="inline-block bg-olive text-alabaster px-7 py-3 text-[12px] uppercase tracking-[0.14em]">Shop Drop 04</a>
+    </div>
+
+    <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-7">
+        <div class="p-4 bg-stone/60 border border-hairline mb-6">
+          <p id="cart-shipping-text" class="text-[13px] mb-2"></p>
+          <div class="w-full h-1.5 bg-hairline"><div id="cart-shipping-bar" class="h-full bg-olive transition-all duration-300" style="width:0%"></div></div>
+        </div>
+        <div id="cart-items-list" class="divide-y divide-hairline border-t border-b border-hairline"></div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="border border-hairline p-6 space-y-5 bg-white/50">
+          <h2 class="font-display text-lg font-medium">Order Summary</h2>
+          <form id="cart-promo-form" class="flex gap-2">
+            <input id="cart-promo-input" type="text" placeholder="Promo code (DCFIRST or DROP04)" class="flex-1 bg-alabaster border border-hairline px-3 py-2 text-[13px] uppercase focus:outline-none focus:border-ink" />
+            <button type="submit" class="border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.12em] hover:bg-ink hover:text-alabaster">Apply</button>
+          </form>
+          <p id="cart-promo-msg" class="hidden text-[12px]"></p>
+
+          <div class="space-y-2 text-[13px] pt-2 border-t border-hairline">
+            <div class="flex justify-between text-muted"><span>Subtotal</span><span id="c-subtotal" class="tabular-nums">₹0</span></div>
+            <div id="c-bundle-row" class="hidden flex justify-between text-olive"><span>Utility Pairing Bundle</span><span>−₹199</span></div>
+            <div id="c-promo-row" class="hidden flex justify-between text-olive"><span id="c-promo-label">Promo</span><span id="c-promo-val">−₹0</span></div>
+            <div class="flex justify-between text-muted"><span>Shipping</span><span id="c-shipping">FREE</span></div>
+            <div class="flex justify-between font-medium text-ink text-[15px] pt-3 border-t border-hairline"><span>Total</span><span id="c-total" class="tabular-nums">₹0</span></div>
+          </div>
+
+          <a href="checkout.html" class="block w-full text-center bg-olive hover:bg-olive-dark text-alabaster py-4 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors">
+            Proceed to Express Checkout →
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    DCStore.mountLayout('cart');
+
+    function renderCartPage() {
+      const emptyEl = document.getElementById('cart-empty');
+      const contentEl = document.getElementById('cart-content');
+      if (DCStore.state.bag.length === 0) {
+        emptyEl.classList.remove('hidden');
+        contentEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      const { subtotal, bundleDiscount, promoDiscount, shipping, finalTotal, coupon } = DCStore.calculateBagTotals();
+      const th = DCStore.state.freeShippingThreshold;
+      document.getElementById('cart-shipping-bar').style.width = `${Math.min(100, Math.round((subtotal / th) * 100))}%`;
+      document.getElementById('cart-shipping-text').textContent = subtotal >= th
+        ? 'You’ve unlocked FREE express shipping across India!'
+        : `Add ${DCStore.formatINR(th - subtotal)} more for free shipping.`;
+
+      document.getElementById('cart-items-list').innerHTML = DCStore.state.bag.map(item => {
+        const p = DCStore.state.products.find(x => x.id === item.productId);
+        if (!p) return '';
+        return `
+          <div class="py-5 flex gap-5">
+            <a href="product.html?id=${p.id}" class="shrink-0"><img src="${p.image}" alt="${p.name}" class="w-20 h-24 object-cover bg-stone" /></a>
+            <div class="flex-1 flex flex-col justify-between">
+              <div class="flex justify-between gap-3">
+                <div>
+                  <a href="product.html?id=${p.id}" class="font-medium text-[14px] hover:text-olive">${p.name} — ${p.color}</a>
+                  <p class="text-[12px] text-muted mt-0.5">${p.fabric} · Size ${item.size}</p>
+                </div>
+                <p class="font-medium text-[14px] tabular-nums">${DCStore.formatINR(p.price * item.qty)}</p>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <div class="inline-flex items-center border border-hairline">
+                  <button type="button" onclick="DCStore.updateBagQty('${item.key}', -1); renderCartPage();" class="px-3 py-1 hover:bg-stone">−</button>
+                  <span class="px-3 text-[13px] tabular-nums">${item.qty}</span>
+                  <button type="button" onclick="DCStore.updateBagQty('${item.key}', 1); renderCartPage();" class="px-3 py-1 hover:bg-stone">+</button>
+                </div>
+                <button type="button" onclick="DCStore.removeFromBag('${item.key}'); renderCartPage();" class="text-[11px] uppercase tracking-[0.12em] text-muted hover:text-ink underline">Remove</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('c-subtotal').textContent = DCStore.formatINR(subtotal);
+      document.getElementById('c-bundle-row').classList.toggle('hidden', bundleDiscount === 0);
+      document.getElementById('c-promo-row').classList.toggle('hidden', promoDiscount === 0);
+      if (coupon) {
+        document.getElementById('c-promo-label').textContent = `Code ${coupon.code}`;
+        document.getElementById('c-promo-val').textContent = `−${DCStore.formatINR(promoDiscount)}`;
+      }
+      document.getElementById('c-shipping').textContent = shipping === 0 ? 'FREE' : DCStore.formatINR(shipping);
+      document.getElementById('c-total').textContent = DCStore.formatINR(finalTotal);
+    }
+
+    document.getElementById('cart-promo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = document.getElementById('cart-promo-input').value.trim().toUpperCase();
+      const msg = document.getElementById('cart-promo-msg');
+      msg.classList.remove('hidden');
+      const found = DCStore.state.coupons.find(c => c.code === code && c.active);
+      if (found) {
+        DCStore.state.appliedCouponCode = found.code;
+        DCStore.save();
+        msg.textContent = `✓ Code ${found.code} applied!`;
+        msg.className = 'text-[12px] text-olive';
+        renderCartPage();
+      } else {
+        msg.textContent = 'Invalid or inactive code. Try DCFIRST or DROP04.';
+        msg.className = 'text-[12px] text-red-700';
+      }
+    });
+
+    renderCartPage();
+  </script>
+</body>
+</html>
