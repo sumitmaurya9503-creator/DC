@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>getyourDC (Dashing Clothes) — Drop 04 Heavyweight Streetwear</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main>
+    <!-- Hero Banner & Sale Offers -->
+    <section class="relative w-full h-[76vh] min-h-[520px] max-h-[820px] overflow-hidden bg-ink">
+      <img src="assets/images/hero.jpg" alt="getyourDC Drop 04 Mumbai campaign" class="w-full h-full object-cover object-center scale-[1.01]" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10"></div>
+
+      <div class="absolute inset-0 max-w-[1440px] mx-auto px-5 md:px-10 pb-10 md:pb-14 flex flex-col justify-end">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div class="max-w-2xl text-alabaster">
+            <div class="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-alabaster/85 mb-3">
+              <span class="w-2 h-2 rounded-full bg-alabaster animate-pulse"></span>
+              <span id="hero-eyebrow">Drop 04 — Dashing Clothes · Mumbai</span>
+            </div>
+            <h1 id="hero-title" class="font-display text-4xl sm:text-6xl md:text-[68px] font-medium leading-[0.95] tracking-[-0.035em] mb-4">The Oversized Drop.</h1>
+            <p id="hero-subtext" class="text-[14px] md:text-[15.5px] leading-relaxed text-alabaster/85 max-w-lg mb-7 font-light">240–380 GSM French terry and brushed cotton twill. Architectural boxy fits for Men, Women & Kids.</p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a id="hero-cta" href="#drop-04" class="inline-flex items-center justify-center gap-2 bg-alabaster text-ink hover:bg-olive hover:text-alabaster transition-colors duration-200 px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.15em]">Shop Drop 04</a>
+              <a href="shop.html?sale=1" class="inline-flex items-center gap-2 border border-alabaster/45 hover:border-alabaster text-alabaster px-6 py-3.5 text-[12px] uppercase tracking-[0.14em] transition-colors">
+                <span>Sale & Offers</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="hidden lg:grid grid-cols-3 gap-6 border-t border-alabaster/25 pt-5 text-alabaster/90 text-[12px] max-w-md w-full">
+            <div><p class="font-display text-[17px] font-medium text-alabaster">240–380</p><p class="text-[11px] uppercase tracking-[0.12em] text-alabaster/65 mt-0.5">GSM Fabrics</p></div>
+            <div><p class="font-display text-[17px] font-medium text-alabaster">Men·Women·Kids</p><p class="text-[11px] uppercase tracking-[0.12em] text-alabaster/65 mt-0.5">Full Range</p></div>
+            <div><p class="font-display text-[17px] font-medium text-alabaster">UPI · COD</p><p class="text-[11px] uppercase tracking-[0.12em] text-alabaster/65 mt-0.5">Pan-India</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offer Strip / Marquee -->
+    <div class="border-b border-hairline bg-stone/60 overflow-hidden py-2.5">
+      <div id="home-flash-strip" class="dc-marquee-track text-[11px] uppercase tracking-[0.18em] text-muted">
+        <span class="mx-8">FLASH SALE: Extra 10% off with DCFIRST</span>·
+        <span class="mx-8">240 GSM Bio-Washed Tees</span>·
+        <span class="mx-8">380 GSM French Terry Hoodies</span>·
+        <span class="mx-8">Men · Women · Kids Streetwear</span>·
+        <span class="mx-8">Free Shipping Over ₹1,499</span>·
+        <span class="mx-8">FLASH SALE: Extra 10% off with DCFIRST</span>·
+        <span class="mx-8">240 GSM Bio-Washed Tees</span>·
+        <span class="mx-8">380 GSM French Terry Hoodies</span>·
+        <span class="mx-8">Men · Women · Kids Streetwear</span>·
+        <span class="mx-8">Free Shipping Over ₹1,499</span>·
+      </div>
+    </div>
+
+    <!-- 4-Card Collection Grid (New Arrivals / Best Sellers / Trending) -->
+    <section id="drop-04" class="max-w-[1440px] mx-auto px-5 md:px-10 py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-11">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-olive mb-1.5">Drop 04 · Curated</p>
+          <h2 class="font-display text-3xl md:text-[38px] font-medium tracking-[-0.03em] leading-tight">Dashing Clothes Essentials</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <div id="home-col-tabs" class="flex items-center gap-5 text-[13px]">
+            <button type="button" data-col="all" class="pb-1 border-b border-ink text-ink font-medium">New Arrivals</button>
+            <button type="button" data-col="bestsellers" class="pb-1 border-b border-transparent text-muted hover:text-ink">Best Sellers</button>
+            <button type="button" data-col="trending" class="pb-1 border-b border-transparent text-muted hover:text-ink">Trending</button>
+          </div>
+          <a href="shop.html" class="inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] text-ink hover:text-olive underline underline-offset-4">
+            Full Shop →
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Cards Side-by-Side on Desktop, 2x2 on Mobile -->
+      <div id="home-product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10"></div>
+    </section>
+
+    <!-- Shop by Category: Men / Women / Kids -->
+    <section class="border-t border-hairline max-w-[1440px] mx-auto px-5 md:px-10 py-14 md:py-20">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-1.5">Shop by Category</p>
+          <h2 class="font-display text-2xl md:text-3xl font-medium tracking-[-0.025em]">Men, Women & Kids</h2>
+        </div>
+        <a href="shop.html" class="text-[12px] uppercase tracking-[0.14em] text-ink hover:text-olive underline underline-offset-4">Browse All →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+        <a href="shop.html?gender=Men" class="cat-tile group relative aspect-[4/3] overflow-hidden bg-stone border border-hairline block">
+          <img src="assets/images/utility-cargo-olive.jpg" alt="Men Streetwear" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between text-alabaster">
+            <div><p class="text-[10px] uppercase tracking-[0.16em] text-alabaster/80">Heavyweight Tees & Cargos</p><h3 class="font-display text-2xl font-medium mt-0.5">Men</h3></div>
+            <span class="w-9 h-9 border border-alabaster/40 group-hover:bg-alabaster group-hover:text-ink flex items-center justify-center transition-colors"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+          </div>
+        </a>
+        <a href="shop.html?gender=Women" class="cat-tile group relative aspect-[4/3] overflow-hidden bg-stone border border-hairline block">
+          <img src="assets/images/terry-hoodie-bone.jpg" alt="Women Streetwear" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between text-alabaster">
+            <div><p class="text-[10px] uppercase tracking-[0.16em] text-alabaster/80">380 GSM Hoodies & Boxy Fits</p><h3 class="font-display text-2xl font-medium mt-0.5">Women</h3></div>
+            <span class="w-9 h-9 border border-alabaster/40 group-hover:bg-alabaster group-hover:text-ink flex items-center justify-center transition-colors"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+          </div>
+        </a>
+        <a href="shop.html?gender=Kids" class="cat-tile group relative aspect-[4/3] overflow-hidden bg-stone border border-hairline block">
+          <img src="assets/images/boxy-tee-cobalt.jpg" alt="Kids Streetwear" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between text-alabaster">
+            <div><p class="text-[10px] uppercase tracking-[0.16em] text-alabaster/80">Bio-Washed Junior Drop</p><h3 class="font-display text-2xl font-medium mt-0.5">Kids</h3></div>
+            <span class="w-9 h-9 border border-alabaster/40 group-hover:bg-alabaster group-hover:text-ink flex items-center justify-center transition-colors"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Editorial Shop the Look Bundle -->
+    <section id="lookbook" class="border-t border-hairline bg-stone/35">
+      <div class="max-w-[1440px] mx-auto px-5 md:px-10 py-14 md:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-7">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-stone border border-hairline">
+              <img src="assets/images/lookbook.jpg" alt="Utility Uniform Lookbook" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-700" />
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="inline-block text-[10px] uppercase tracking-[0.16em] bg-olive text-alabaster px-2.5 py-1 mb-3">Offer Strip · Save ₹199</span>
+              <h2 class="font-display text-3xl md:text-[40px] font-medium tracking-[-0.03em] leading-tight mb-3">The Utility Uniform.</h2>
+              <p class="text-[14.5px] text-muted leading-relaxed">Pair our 240 GSM Washed Charcoal Boxy Tee with the Forest Olive Relaxed Utility Cargo. Built for everyday Mumbai movement.</p>
+            </div>
+            <div class="border-t border-b border-hairline py-5 space-y-4">
+              <div>
+                <div class="flex justify-between text-[13px] mb-2"><span class="font-medium">Heavyweight Boxy Tee — Charcoal</span><span class="text-muted tabular-nums">₹1,299</span></div>
+                <div id="bundle-top-pills" class="grid grid-cols-4 gap-2">
+                  <button type="button" data-bsz="S" class="py-2 text-[12px] border border-hairline hover:border-ink">S</button>
+                  <button type="button" data-bsz="M" class="py-2 text-[12px] border border-ink bg-ink text-alabaster font-medium">M</button>
+                  <button type="button" data-bsz="L" class="py-2 text-[12px] border border-hairline hover:border-ink">L</button>
+                  <button type="button" data-bsz="XL" class="py-2 text-[12px] border border-hairline hover:border-ink">XL</button>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[13px] mb-2"><span class="font-medium">Relaxed Utility Cargo — Olive</span><span class="text-muted tabular-nums">₹1,899</span></div>
+                <div id="bundle-bot-pills" class="grid grid-cols-4 gap-2">
+                  <button type="button" data-bsz="S" class="py-2 text-[12px] border border-hairline hover:border-ink">S</button>
+                  <button type="button" data-bsz="M" class="py-2 text-[12px] border border-ink bg-ink text-alabaster font-medium">M</button>
+                  <button type="button" data-bsz="L" class="py-2 text-[12px] border border-hairline hover:border-ink">L</button>
+                  <button type="button" data-bsz="XL" class="py-2 text-[12px] border border-hairline hover:border-ink">XL</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.12em] text-muted">Bundle Price</p>
+                <div class="flex items-baseline gap-2.5 mt-0.5">
+                  <span class="font-display text-2xl font-medium tabular-nums">₹2,999</span>
+                  <span class="text-[13px] text-muted line-through tabular-nums">₹3,198</span>
+                </div>
+              </div>
+              <button id="add-bundle-btn" type="button" class="bg-olive hover:bg-olive-dark text-alabaster px-8 py-4 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors">Add Bundle to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram Feed (@getyourdc.in) -->
+    <section id="instagram" class="border-t border-hairline max-w-[1440px] mx-auto px-5 md:px-10 py-14 md:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1">Instagram Feed · @getyourdc.in</p>
+          <h2 class="font-display text-2xl md:text-3xl font-medium tracking-[-0.025em]">Styled by the Community.</h2>
+        </div>
+        <a href="shop.html" class="text-[12px] uppercase tracking-[0.14em] text-ink hover:text-olive underline underline-offset-4">Tag #DashingClothes →</a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="product.html?id=boxy-tee-charcoal" class="group relative aspect-square overflow-hidden bg-stone border border-hairline">
+          <img src="assets/images/lookbook.jpg" alt="@getyourdc Mumbai look" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-end p-4">
+            <span class="text-alabaster text-[11px] uppercase tracking-[0.12em] opacity-0 group-hover:opacity-100 transition-opacity">@kabir.fits · Shop Tee</span>
+          </div>
+        </a>
+        <a href="product.html?id=terry-hoodie-bone" class="group relative aspect-square overflow-hidden bg-stone border border-hairline">
+          <img src="assets/images/hero.jpg" alt="@getyourdc Drop 04" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-end p-4">
+            <span class="text-alabaster text-[11px] uppercase tracking-[0.12em] opacity-0 group-hover:opacity-100 transition-opacity">@mumbai.street · Drop 04</span>
+          </div>
+        </a>
+        <a href="product.html?id=utility-cargo-olive" class="group relative aspect-square overflow-hidden bg-stone border border-hairline">
+          <img src="assets/images/utility-cargo-olive.jpg" alt="@getyourdc Olive Cargo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-end p-4">
+            <span class="text-alabaster text-[11px] uppercase tracking-[0.12em] opacity-0 group-hover:opacity-100 transition-opacity">@rhea.nair · Utility Cargo</span>
+          </div>
+        </a>
+        <a href="product.html?id=boxy-tee-cobalt" class="group relative aspect-square overflow-hidden bg-stone border border-hairline">
+          <img src="assets/images/boxy-tee-cobalt.jpg" alt="@getyourdc Cobalt Tee" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-end p-4">
+            <span class="text-alabaster text-[11px] uppercase tracking-[0.12em] opacity-0 group-hover:opacity-100 transition-opacity">@ananya.j · Cobalt 240 GSM</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="border-t border-hairline bg-stone/60">
+      <div class="max-w-[1440px] mx-auto px-5 md:px-10 py-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1">Newsletter Signup</p>
+          <h3 class="font-display text-2xl font-medium tracking-[-0.02em]">Get first access to Drop 05 & Flash Sales.</h3>
+          <p class="text-[13px] text-muted mt-1">Drop dates, restock alerts, and private member discount codes.</p>
+        </div>
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 w-full md:max-w-md">
+          <input id="newsletter-email" type="email" required placeholder="you@domain.com" class="flex-1 bg-alabaster border border-hairline px-4 py-3.5 text-[13px] focus:outline-none focus:border-ink" />
+          <button type="submit" class="bg-ink text-alabaster hover:bg-olive px-7 py-3.5 text-[11px] uppercase tracking-[0.14em] transition-colors shrink-0">Join List</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    DCStore.mountLayout('home');
+    const cms = DCStore.state.cms;
+    document.getElementById('hero-eyebrow').textContent = cms.eyebrow;
+    document.getElementById('hero-title').textContent = cms.headline;
+    document.getElementById('hero-subtext').textContent = cms.subtext;
+    document.getElementById('hero-cta').textContent = cms.cta;
+    document.getElementById('lookbook').classList.toggle('hidden', !cms.showLookbook);
+
+    let activeCol = 'all';
+    function renderHomeGrid() {
+      const pub = DCStore.getPublishedProducts();
+      let list = pub;
+      if (activeCol === 'bestsellers') list = pub.filter(p => p.isBestSeller);
+      else if (activeCol === 'trending') list = pub.filter(p => p.isTrending);
+      document.getElementById('home-product-grid').innerHTML =
+        list.slice(0, 4).map(p => DCStore.renderProductCard(p)).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+    renderHomeGrid();
+
+    document.getElementById('home-col-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-col]');
+      if (!btn) return;
+      activeCol = btn.dataset.col;
+      document.querySelectorAll('#home-col-tabs [data-col]').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('border-ink', on); b.classList.toggle('text-ink', on); b.classList.toggle('font-medium', on);
+        b.classList.toggle('border-transparent', !on); b.classList.toggle('text-muted', !on);
+      });
+      renderHomeGrid();
+    });
+
+    let bundleTopSz = 'M', bundleBotSz = 'M';
+    function wirePills(cid, setter) {
+      document.getElementById(cid).addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-bsz]');
+        if (!btn) return;
+        setter(btn.dataset.bsz);
+        document.querySelectorAll(`#${cid} [data-bsz]`).forEach(b => {
+          b.className = b === btn ? 'py-2 text-[12px] border border-ink bg-ink text-alabaster font-medium' : 'py-2 text-[12px] border border-hairline hover:border-ink';
+        });
+      });
+    }
+    wirePills('bundle-top-pills', s => bundleTopSz = s);
+    wirePills('bundle-bot-pills', s => bundleBotSz = s);
+
+    document.getElementById('add-bundle-btn').addEventListener('click', () => {
+      DCStore.addBundleToBag([
+        { productId: 'boxy-tee-charcoal', size: bundleTopSz },
+        { productId: 'utility-cargo-olive', size: bundleBotSz }
+      ]);
+    });
+
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletter-email').value = '';
+      DCStore.showToast('Subscribed to Drop 05 early access!');
+    });
+  </script>
+</body>
+</html>

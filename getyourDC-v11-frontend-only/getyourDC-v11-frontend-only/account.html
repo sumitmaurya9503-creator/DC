@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — getyourDC</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-[1200px] mx-auto px-5 md:px-10 py-10 md:py-14">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-hairline mb-8">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1">Member Dashboard</p>
+        <h1 id="acc-welcome" class="font-display text-3xl font-medium">My Account</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="orders.html" class="border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.12em] hover:bg-stone">My Orders</a>
+        <button id="acc-logout-btn" type="button" class="border border-red-300 text-red-700 hover:bg-red-50 px-4 py-2 text-[11px] uppercase tracking-[0.12em]">Logout</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Sidebar Tabs -->
+      <aside class="lg:col-span-3 flex lg:flex-col gap-1 overflow-x-auto no-scrollbar text-[13px]">
+        <button type="button" data-atab="profile" class="atab-btn px-4 py-2.5 text-left bg-ink text-alabaster font-medium whitespace-nowrap">Profile Edit</button>
+        <button type="button" data-atab="addresses" class="atab-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">Saved Addresses</button>
+        <button type="button" data-atab="wishlist" class="atab-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">Wishlist</button>
+        <button type="button" data-atab="payments" class="atab-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">Saved Payment Methods</button>
+        <button type="button" data-atab="loyalty" class="atab-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">Loyalty Points & Coupons</button>
+        <button type="button" data-atab="tickets" class="atab-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">Support Tickets</button>
+        <button type="button" data-atab="password" class="atab-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">Change Password</button>
+      </aside>
+
+      <!-- Tab Panels -->
+      <section class="lg:col-span-9">
+        <!-- Profile -->
+        <div id="ap-profile" class="ap-panel max-w-lg">
+          <form id="profile-form" class="border border-hairline bg-white/60 p-6 space-y-4">
+            <h2 class="font-display text-xl font-medium">Profile Details</h2>
+            <div><label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Full Name</label><input id="pf-name" type="text" required class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" /></div>
+            <div><label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Email</label><input id="pf-email" type="email" required class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" /></div>
+            <div><label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Phone</label><input id="pf-phone" type="tel" required class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" /></div>
+            <button type="submit" class="bg-olive text-alabaster px-6 py-2.5 text-[11px] uppercase tracking-[0.14em]">Save Profile</button>
+          </form>
+        </div>
+
+        <!-- Saved Addresses -->
+        <div id="ap-addresses" class="ap-panel hidden space-y-5">
+          <div id="addr-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <form id="add-addr-form" class="border border-hairline bg-white/60 p-5 space-y-3 max-w-lg">
+            <h3 class="font-display text-base font-medium">Add New Address</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <input id="aa-label" type="text" placeholder="Label (Home / Office)" required class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+              <input id="aa-name" type="text" placeholder="Recipient Full Name" required class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <input id="aa-phone" type="tel" placeholder="Primary Phone (+91)" required class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+              <input id="aa-alt-phone" type="tel" placeholder="Alternate Phone (Optional)" class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+            </div>
+            <input id="aa-line1" type="text" placeholder="Address Line 1 (House/Flat, Building, Street)" required class="w-full bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+            <input id="aa-line2" type="text" placeholder="Address Line 2 (Area, Landmark, Locality)" class="w-full bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+            <div class="grid grid-cols-2 gap-3">
+              <input id="aa-city" type="text" placeholder="City" required class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+              <input id="aa-pin" type="text" maxlength="6" placeholder="6-Digit Pincode" required class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+            </div>
+            <button type="submit" class="border border-ink px-5 py-2 text-[11px] uppercase tracking-[0.12em] hover:bg-ink hover:text-alabaster">Save Address</button>
+          </form>
+        </div>
+
+        <!-- Wishlist -->
+        <div id="ap-wishlist" class="ap-panel hidden">
+          <div id="acc-wish-grid" class="grid grid-cols-2 md:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Saved Payment Methods -->
+        <div id="ap-payments" class="ap-panel hidden space-y-5 max-w-lg">
+          <div id="pay-list" class="space-y-2.5"></div>
+          <form id="add-pay-form" class="border border-hairline bg-white/60 p-5 space-y-3">
+            <h3 class="font-display text-base font-medium">Add Saved UPI / Card</h3>
+            <div class="flex gap-2">
+              <select id="pm-type" class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px]"><option>UPI</option><option>Card</option></select>
+              <input id="pm-label" type="text" required placeholder="yourname@okicici or Visa •••• 1234" class="flex-1 bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+            </div>
+            <button type="submit" class="border border-ink px-5 py-2 text-[11px] uppercase tracking-[0.12em] hover:bg-ink hover:text-alabaster">Save Method</button>
+          </form>
+        </div>
+
+        <!-- Loyalty Points & Coupons -->
+        <div id="ap-loyalty" class="ap-panel hidden space-y-5">
+          <div class="border border-olive/30 bg-olive/10 p-6 flex items-center justify-between">
+            <div><p class="text-[11px] uppercase tracking-[0.14em] text-olive">DC Club Balance</p><p id="loyalty-pts" class="font-display text-3xl font-medium mt-1">0 Points</p></div>
+            <p class="text-[12px] text-muted max-w-xs text-right">Earn 5% back as DC Points on every order. 1 Point = ₹1 discount on future drops.</p>
+          </div>
+          <div id="acc-coupons" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Support Tickets -->
+        <div id="ap-tickets" class="ap-panel hidden space-y-6">
+          <form id="ticket-form" class="border border-hairline bg-white/60 p-5 space-y-3 max-w-xl">
+            <h3 class="font-display text-base font-medium">Raise a Support Ticket</h3>
+            <input id="tk-subj" type="text" required placeholder="Subject (e.g. Size exchange or delivery help)" class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+            <textarea id="tk-msg" rows="2" required placeholder="Describe your query..." class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]"></textarea>
+            <button type="submit" class="bg-olive text-alabaster px-5 py-2.5 text-[11px] uppercase tracking-[0.14em]">Submit Ticket</button>
+          </form>
+          <div id="ticket-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Change Password -->
+        <div id="ap-password" class="ap-panel hidden max-w-md">
+          <form id="pw-form" class="border border-hairline bg-white/60 p-6 space-y-4">
+            <h2 class="font-display text-xl font-medium">Change Password</h2>
+            <input id="pw-old" type="password" required placeholder="Current Password" class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+            <input id="pw-new" type="password" required minlength="6" placeholder="New Password (min 6 chars)" class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+            <button type="submit" class="bg-olive text-alabaster px-6 py-2.5 text-[11px] uppercase tracking-[0.14em]">Update Password</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    if (DCStore.requireCustomerLogin('account.html')) {
+      DCStore.mountLayout('account');
+      const uRec = DCStore.getCurrentUserRecord();
+      document.getElementById('acc-welcome').textContent = `Hi, ${uRec.name}`;
+      document.getElementById('acc-logout-btn').addEventListener('click', () => DCStore.logoutCustomer());
+
+      function showTab(t) {
+        document.querySelectorAll('.ap-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`ap-${t}`).classList.remove('hidden');
+        document.querySelectorAll('.atab-btn').forEach(b => {
+          const on = b.dataset.atab === t;
+          b.classList.toggle('bg-ink', on); b.classList.toggle('text-alabaster', on); b.classList.toggle('font-medium', on);
+        });
+      }
+      document.querySelectorAll('.atab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.atab)));
+
+      // Profile
+      document.getElementById('pf-name').value = uRec.name;
+      document.getElementById('pf-email').value = uRec.email;
+      document.getElementById('pf-phone').value = uRec.phone;
+      document.getElementById('profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        uRec.name = document.getElementById('pf-name').value.trim();
+        uRec.email = document.getElementById('pf-email').value.trim();
+        uRec.phone = document.getElementById('pf-phone').value.trim();
+        DCStore.state.currentUser.name = uRec.name;
+        DCStore.save();
+        document.getElementById('acc-welcome').textContent = `Hi, ${uRec.name}`;
+        DCStore.showToast('Profile updated');
+      });
+
+      // Addresses
+      function renderAddrs() {
+        document.getElementById('addr-cards').innerHTML = (uRec.addresses || []).map(a => `
+          <div class="border border-hairline bg-white/60 p-4 text-[12.5px] flex flex-col justify-between gap-3">
+            <div class="space-y-0.5">
+              <p class="font-medium">${a.name || uRec.name} <span class="text-[10px] uppercase px-1.5 py-0.5 bg-stone ml-1">${a.label}</span> ${a.isDefault ? '<span class="text-[10px] text-olive uppercase ml-1">Default</span>' : ''}</p>
+              <p class="text-ink/85 mt-1"><strong>Line 1:</strong> ${a.addressLine1 || a.line || ''}</p>
+              ${a.addressLine2 ? `<p class="text-muted"><strong>Line 2:</strong> ${a.addressLine2}</p>` : ''}
+              <p class="text-muted">${a.city} — ${a.pin}</p>
+              <p class="text-muted"><strong>Phone:</strong> ${a.phone}${a.altPhone ? ` · <strong>Alt:</strong> ${a.altPhone}` : ''}</p>
+            </div>
+            <button type="button" onclick="delAddr('${a.id}')" class="text-left text-[11px] text-red-700 underline">Remove</button>
+          </div>`).join('');
+      }
+      window.delAddr = (id) => { uRec.addresses = uRec.addresses.filter(a => a.id !== id); DCStore.save(); renderAddrs(); };
+      document.getElementById('add-addr-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        uRec.addresses = uRec.addresses || [];
+        uRec.addresses.push({
+          id: 'ADDR-' + Date.now(),
+          label: document.getElementById('aa-label').value.trim(),
+          name: document.getElementById('aa-name').value.trim(),
+          phone: document.getElementById('aa-phone').value.trim(),
+          altPhone: document.getElementById('aa-alt-phone').value.trim(),
+          addressLine1: document.getElementById('aa-line1').value.trim(),
+          addressLine2: document.getElementById('aa-line2').value.trim(),
+          city: document.getElementById('aa-city').value.trim(),
+          pin: document.getElementById('aa-pin').value.trim(),
+          isDefault: false
+        });
+        DCStore.save(); e.target.reset(); renderAddrs(); DCStore.showToast('Address Line 1, Line 2 & Phone numbers saved!');
+      });
+
+      // Wishlist
+      const wished = DCStore.getPublishedProducts().filter(p => DCStore.isWished(p.id));
+      document.getElementById('acc-wish-grid').innerHTML = wished.length
+        ? wished.map(p => DCStore.renderProductCard(p)).join('')
+        : '<p class="col-span-full text-muted py-10">No saved items yet. Tap the heart icon on any garment in <a href="shop.html" class="underline text-ink">Shop</a>.</p>';
+
+      // Saved Payments
+      function renderPayments() {
+        document.getElementById('pay-list').innerHTML = (uRec.savedPayments || []).map(pm => `
+          <div class="border border-hairline bg-white/60 p-4 flex items-center justify-between text-[13px]">
+            <span><strong class="text-olive mr-2">${pm.type}</strong>${pm.label}</span>
+            <button type="button" onclick="delPay('${pm.id}')" class="text-[11px] text-red-700 underline">Remove</button>
+          </div>`).join('');
+      }
+      window.delPay = (id) => { uRec.savedPayments = uRec.savedPayments.filter(x => x.id !== id); DCStore.save(); renderPayments(); };
+      document.getElementById('add-pay-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        uRec.savedPayments = uRec.savedPayments || [];
+        uRec.savedPayments.push({ id: 'PAY-' + Date.now(), type: document.getElementById('pm-type').value, label: document.getElementById('pm-label').value.trim() });
+        DCStore.save(); e.target.reset(); renderPayments(); DCStore.showToast('Payment method saved');
+      });
+
+      // Loyalty & Coupons
+      document.getElementById('loyalty-pts').textContent = `${uRec.loyaltyPoints || 0} Points`;
+      document.getElementById('acc-coupons').innerHTML = DCStore.state.coupons.filter(c => c.active).map(c => `
+        <div class="border border-hairline bg-white/60 p-4 flex items-center justify-between">
+          <div><p class="font-display font-medium text-lg">${c.code}</p><p class="text-[12px] text-muted">${c.type==='percent'?c.value+'% off':DCStore.formatINR(c.value)+' flat off'}</p></div>
+          <button type="button" onclick="DCStore.copyCode('${c.code}')" class="border border-ink px-3 py-1 text-[10px] uppercase tracking-wider hover:bg-ink hover:text-alabaster">Copy</button>
+        </div>`).join('');
+
+      // Support Tickets (Synced Live with Admin!)
+      function renderTickets() {
+        const tks = DCStore.state.tickets.filter(t => t.email === uRec.email || true);
+        document.getElementById('ticket-list').innerHTML = tks.map(t => `
+          <div class="border border-hairline bg-white/60 p-4 text-[13px] space-y-1.5">
+            <div class="flex justify-between"><span class="font-medium">${t.id} — ${t.subject}</span><span class="text-[10px] uppercase px-2 py-0.5 border border-olive text-olive">${t.status}</span></div>
+            <p class="text-muted">${t.message}</p>
+            ${t.reply ? `<p class="text-[12px] bg-stone p-2.5 mt-2"><strong class="text-olive">Admin Reply:</strong> ${t.reply}</p>` : ''}
+          </div>`).join('');
+      }
+      document.getElementById('ticket-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        DCStore.state.tickets.unshift({
+          id: 'TKT-' + Math.floor(300 + Math.random()*700),
+          customer: uRec.name, email: uRec.email,
+          subject: document.getElementById('tk-subj').value.trim(),
+          message: document.getElementById('tk-msg').value.trim(),
+          status: 'Open', reply: '', date: 'Today'
+        });
+        DCStore.logActivity('Customer', `New support ticket raised by ${uRec.name}.`);
+        DCStore.save(); e.target.reset(); renderTickets(); DCStore.showToast('Support ticket sent to Admin team');
+      });
+
+      // Change Password
+      document.getElementById('pw-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        uRec.password = document.getElementById('pw-new').value;
+        DCStore.save(); e.target.reset(); DCStore.showToast('Password updated successfully');
+      });
+
+      renderAddrs(); renderPayments(); renderTickets();
+      if (window.location.hash === '#wishlist') showTab('wishlist');
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

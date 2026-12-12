@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register — getyourDC</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-md mx-auto px-5 py-12 md:py-16">
+    <!-- Pending Bag Item Banner (shown when redirected from Add to Bag!) -->
+    <div id="pending-bag-banner" class="hidden mb-6 border border-olive/40 bg-olive/10 p-4 text-[13px]">
+      <p class="font-medium text-olive">Sign in required to add to your bag</p>
+      <p id="pending-bag-text" class="text-ink/80 text-[12px] mt-1"></p>
+    </div>
+
+    <div class="border border-hairline bg-white/70 p-7 space-y-6">
+      <div class="text-center">
+        <p class="text-[10px] uppercase tracking-[0.18em] text-olive mb-1">getyourDC Account</p>
+        <h1 class="font-display text-2xl font-medium">Welcome Back</h1>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-2 border-b border-hairline text-[12px] uppercase tracking-[0.12em]">
+        <button id="tab-login" type="button" class="pb-2.5 border-b-2 border-ink font-medium">Sign In / OTP</button>
+        <button id="tab-register" type="button" class="pb-2.5 border-b-2 border-transparent text-muted">Register</button>
+      </div>
+
+      <!-- Login / Mobile OTP Form -->
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Email or Mobile Number</label>
+          <input id="l-id" type="text" required value="kabir.s@gmail.com" placeholder="kabir.s@gmail.com or +91 98200 12345" class="w-full bg-alabaster border border-hairline px-3.5 py-2.5 text-[13px] focus:outline-none focus:border-ink" />
+        </div>
+        <div id="otp-wrap" class="hidden">
+          <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Enter 4-Digit OTP <span class="text-olive">(Demo OTP: 1234)</span></label>
+          <input id="l-otp" type="text" maxlength="4" placeholder="1234" class="w-full bg-alabaster border border-hairline px-3.5 py-2.5 text-[13px] tracking-[0.3em] focus:outline-none focus:border-ink" />
+        </div>
+        <div class="flex items-center justify-between text-[12px]">
+          <label class="flex items-center gap-2 text-muted"><input type="checkbox" required checked class="accent-olive" /> I agree to <a href="pages.html#terms" class="underline text-ink">Terms</a> & <a href="pages.html#privacy" class="underline text-ink">Privacy</a></label>
+        </div>
+        <button id="login-submit-btn" type="submit" class="w-full bg-olive hover:bg-olive-dark text-alabaster py-3.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors">
+          Send OTP to Continue
+        </button>
+        <div class="text-center">
+          <button id="forgot-btn" type="button" class="text-[11px] text-muted hover:text-ink underline">Forgot Password?</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Full Name</label>
+          <input id="r-name" type="text" required placeholder="Aashutosh Yadav" class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Phone (+91)</label>
+          <input id="r-phone" type="tel" required placeholder="+91 98200 12345" class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Email</label>
+          <input id="r-email" type="email" required placeholder="you@domain.com" class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Password</label>
+          <input id="r-pass" type="password" required minlength="6" placeholder="Min 6 characters" class="w-full bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+        </div>
+        <label class="flex items-center gap-2 text-[12px] text-muted"><input type="checkbox" required class="accent-olive" /> Accept <a href="pages.html#terms" class="underline text-ink">Terms</a> & <a href="pages.html#privacy" class="underline text-ink">Privacy Policy</a></label>
+        <button type="submit" class="w-full bg-olive hover:bg-olive-dark text-alabaster py-3.5 text-[11px] font-medium uppercase tracking-[0.14em]">Create Account & Continue</button>
+      </form>
+
+      <!-- Google Login Divider -->
+      <div class="relative text-center my-2">
+        <div class="border-t border-hairline"></div>
+        <span class="bg-white px-3 text-[11px] uppercase tracking-[0.12em] text-muted relative -top-2.5">or</span>
+      </div>
+      <button id="google-login-btn" type="button" class="w-full border border-ink hover:bg-stone py-3 text-[12px] font-medium flex items-center justify-center gap-2.5 transition-colors">
+        <span class="font-display font-bold text-olive">G</span> Continue with Google
+      </button>
+    </div>
+  </main>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    DCStore.mountLayout('account');
+    const params = new URLSearchParams(window.location.search);
+    const redirectUrl = params.get('redirect') || 'index.html';
+
+    // Show pending item notice if redirected from Add to Bag
+    if (DCStore.state.pendingCartItem) {
+      const pItem = DCStore.state.pendingCartItem;
+      document.getElementById('pending-bag-banner').classList.remove('hidden');
+      document.getElementById('pending-bag-text').textContent = Array.isArray(pItem)
+        ? `After sign-in, your ${pItem.length}-piece Utility Uniform bundle will be automatically added to your bag.`
+        : `After sign-in, "${pItem.name} (${pItem.size})" will be automatically added to your bag.`;
+    }
+
+    const tabLogin = document.getElementById('tab-login');
+    const tabReg = document.getElementById('tab-register');
+    const fLogin = document.getElementById('login-form');
+    const fReg = document.getElementById('register-form');
+
+    tabLogin.addEventListener('click', () => {
+      fLogin.classList.remove('hidden'); fReg.classList.add('hidden');
+      tabLogin.className = 'pb-2.5 border-b-2 border-ink font-medium';
+      tabReg.className = 'pb-2.5 border-b-2 border-transparent text-muted';
+    });
+    tabReg.addEventListener('click', () => {
+      fReg.classList.remove('hidden'); fLogin.classList.add('hidden');
+      tabReg.className = 'pb-2.5 border-b-2 border-ink font-medium';
+      tabLogin.className = 'pb-2.5 border-b-2 border-transparent text-muted';
+    });
+
+    let otpSent = false;
+    fLogin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ident = document.getElementById('l-id').value.trim();
+      if (!otpSent) {
+        otpSent = true;
+        document.getElementById('otp-wrap').classList.remove('hidden');
+        document.getElementById('l-otp').value = '1234';
+        document.getElementById('login-submit-btn').textContent = 'Verify OTP & Sign In';
+        DCStore.showToast(`OTP sent to ${ident} (Demo OTP: 1234)`);
+        return;
+      }
+      if (document.getElementById('l-otp').value.trim() !== '1234') {
+        DCStore.showToast('Invalid OTP — enter 1234 for demo');
+        return;
+      }
+      const isEmail = ident.includes('@');
+      const existing = DCStore.state.registeredUsers.find(u => u.email.toLowerCase() === ident.toLowerCase() || u.phone.includes(ident));
+      DCStore.completeCustomerLogin(existing || {
+        name: 'Kabir Sharma',
+        email: isEmail ? ident : 'kabir.s@gmail.com',
+        phone: isEmail ? '+91 98200 12345' : ident
+      }, redirectUrl);
+    });
+
+    fReg.addEventListener('submit', (e) => {
+      e.preventDefault();
+      DCStore.completeCustomerLogin({
+        name: document.getElementById('r-name').value.trim(),
+        phone: document.getElementById('r-phone').value.trim(),
+        email: document.getElementById('r-email').value.trim(),
+        password: document.getElementById('r-pass').value
+      }, redirectUrl);
+    });
+
+    document.getElementById('google-login-btn').addEventListener('click', () => {
+      DCStore.completeCustomerLogin({ name: 'Kabir Sharma', email: 'kabir.s@gmail.com', phone: '+91 98200 12345' }, redirectUrl);
+    });
+
+    document.getElementById('forgot-btn').addEventListener('click', () => {
+      DCStore.showToast('Password reset link sent to your registered email/mobile.');
+    });
+  </script>
+</body>
+</html>

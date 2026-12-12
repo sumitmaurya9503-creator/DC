@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login (2-Step OTP) — getyourDC</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-ink text-alabaster min-h-screen flex items-center justify-center p-5">
+  <div class="w-full max-w-md bg-alabaster text-ink border border-hairline p-8 space-y-6">
+    <div class="flex items-center justify-between border-b border-hairline pb-4">
+      <div>
+        <span class="font-display text-xl font-semibold tracking-[-0.04em]">getyourDC</span>
+        <span class="ml-2 text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 bg-olive text-alabaster">Admin Panel</span>
+      </div>
+      <a href="index.html" class="text-[11px] text-muted hover:text-ink underline">Storefront</a>
+    </div>
+
+    <div>
+      <h1 class="font-display text-2xl font-medium">Staff & Owner Login</h1>
+      <p class="text-[12.5px] text-muted mt-1">Protected with 2-Step OTP Verification & Role-Based Access.</p>
+    </div>
+
+    <!-- Quick Role Demo Switcher -->
+    <div class="bg-stone/70 border border-hairline p-3 text-[11.5px] space-y-1.5">
+      <p class="uppercase tracking-[0.12em] text-muted text-[10px] font-medium">Demo Role Credentials (Click to auto-fill)</p>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="fillRole('owner@getyourdc.in','admin123')" class="px-2.5 py-1 border border-ink bg-alabaster hover:bg-ink hover:text-alabaster">Owner (Full)</button>
+        <button type="button" onclick="fillRole('manager@getyourdc.in','manager123')" class="px-2.5 py-1 border border-hairline bg-alabaster hover:border-ink">Manager</button>
+        <button type="button" onclick="fillRole('staff@getyourdc.in','staff123')" class="px-2.5 py-1 border border-hairline bg-alabaster hover:border-ink">Staff (Dispatch)</button>
+      </div>
+    </div>
+
+    <form id="admin-login-form" class="space-y-4">
+      <div>
+        <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Admin Email</label>
+        <input id="al-email" type="email" required value="owner@getyourdc.in" class="w-full bg-white border border-hairline px-3.5 py-2.5 text-[13px]" />
+      </div>
+      <div>
+        <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Password</label>
+        <input id="al-pass" type="password" required value="admin123" class="w-full bg-white border border-hairline px-3.5 py-2.5 text-[13px]" />
+      </div>
+      <div id="al-otp-wrap" class="hidden">
+        <label class="block text-[11px] uppercase tracking-[0.12em] text-olive mb-1">2-Step Verification OTP <span class="font-mono">(Demo: 482910)</span></label>
+        <input id="al-otp" type="text" maxlength="6" placeholder="482910" class="w-full bg-white border border-olive px-3.5 py-2.5 text-[14px] tracking-[0.3em] font-mono" />
+      </div>
+      <p id="al-err" class="hidden text-[12px] text-red-700"></p>
+      <button id="al-btn" type="submit" class="w-full bg-olive hover:bg-olive-dark text-alabaster py-3.5 text-[11px] font-medium uppercase tracking-[0.15em] transition-colors">
+        Verify Credentials & Send OTP
+      </button>
+      <div class="text-center">
+        <button type="button" onclick="DCStore.showToast('Admin password reset sent to Owner email.')" class="text-[11px] text-muted hover:text-ink underline">Forgot Password?</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script>
+    let pendingStaff = null;
+    window.fillRole = (e, p) => {
+      document.getElementById('al-email').value = e;
+      document.getElementById('al-pass').value = p;
+      pendingStaff = null;
+      document.getElementById('al-otp-wrap').classList.add('hidden');
+      document.getElementById('al-btn').textContent = 'Verify Credentials & Send OTP';
+    };
+
+    document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const err = document.getElementById('al-err');
+      err.classList.add('hidden');
+      const email = document.getElementById('al-email').value.trim().toLowerCase();
+      const pass = document.getElementById('al-pass').value;
+
+      if (!pendingStaff) {
+        const match = DCStore.state.staffAccounts.find(s => s.email.toLowerCase() === email && s.pass === pass && s.active);
+        if (!match) {
+          err.textContent = 'Invalid credentials or inactive staff account.';
+          err.classList.remove('hidden'); return;
+        }
+        pendingStaff = match;
+        document.getElementById('al-otp-wrap').classList.remove('hidden');
+        document.getElementById('al-otp').value = '482910';
+        document.getElementById('al-btn').textContent = `Verify 2-Step OTP (${match.role})`;
+        DCStore.showToast(`2-Step OTP sent to ${match.email} (Demo: 482910)`);
+        return;
+      }
+
+      if (document.getElementById('al-otp').value.trim() !== '482910') {
+        err.textContent = 'Incorrect OTP. Enter 482910 for demo verification.';
+        err.classList.remove('hidden'); return;
+      }
+
+      DCStore.state.adminSession = { name: pendingStaff.name, email: pendingStaff.email, role: pendingStaff.role };
+      DCStore.logActivity(pendingStaff.name, `Logged into Admin Panel (${pendingStaff.role}) via 2-Step OTP.`);
+      DCStore.save();
+      window.location.href = 'admin.html';
+    });
+  </script>
+</body>
+</html>

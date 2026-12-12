@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — getyourDC (Dashing Clothes)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <header class="sticky top-0 z-40 bg-ink text-alabaster border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="font-display text-lg font-semibold tracking-[-0.03em]">getyourDC</span>
+        <span class="text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 bg-olive text-alabaster">Admin Panel</span>
+        <span id="adm-role-badge" class="hidden sm:inline-block text-[10px] uppercase tracking-[0.14em] px-2 py-0.5 border border-alabaster/30">Owner</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.12em]">
+        <a href="index.html" target="_blank" class="text-alabaster/80 hover:text-alabaster hidden sm:inline">View Storefront ↗</a>
+        <button id="adm-logout-btn" type="button" class="border border-alabaster/30 hover:border-alabaster px-3 py-1.5">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto px-5 md:px-8 py-7 grid grid-cols-1 lg:grid-cols-12 gap-7">
+    <!-- Left Sidebar (All 8 Post-Login Modules) -->
+    <aside class="lg:col-span-3 flex lg:flex-col gap-1 overflow-x-auto no-scrollbar text-[13px]">
+      <button type="button" data-mod="dashboard" class="amod-btn px-4 py-2.5 text-left bg-ink text-alabaster font-medium whitespace-nowrap">2. Dashboard</button>
+      <button type="button" data-mod="products" class="amod-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">3. Products & Categories</button>
+      <button type="button" data-mod="inventory" class="amod-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">4. Inventory & CSV</button>
+      <button type="button" data-mod="orders" class="amod-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">5. Orders & Dispatch</button>
+      <button type="button" data-mod="customers" class="amod-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">6. Customers, Returns & Reviews</button>
+      <button type="button" data-mod="marketing" class="amod-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">7. Marketing & Banners</button>
+      <button type="button" data-mod="payments" class="amod-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">8. Payments & GST Reports</button>
+      <button type="button" data-mod="settings" class="amod-btn px-4 py-2.5 text-left hover:bg-stone whitespace-nowrap">9. Content & Settings</button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <section class="lg:col-span-9 space-y-6">
+
+      <!-- 2. DASHBOARD -->
+      <div id="mod-dashboard" class="amod-panel space-y-6">
+        <div id="dash-kpis" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="border border-hairline bg-white/70 p-5">
+            <p class="text-[11px] uppercase tracking-[0.12em] text-muted mb-3">Revenue Graph (INR)</p>
+            <div class="h-56"><canvas id="dash-chart"></canvas></div>
+          </div>
+          <div class="border border-hairline bg-white/70 p-5 space-y-4">
+            <p class="text-[11px] uppercase tracking-[0.12em] text-muted">Top Products & Low Stock Alerts</p>
+            <div id="dash-alerts" class="space-y-2 text-[12.5px]"></div>
+            <p class="text-[11px] uppercase tracking-[0.12em] text-muted pt-3 border-t border-hairline">Live Activity Stream</p>
+            <div id="dash-logs" class="divide-y divide-hairline text-[12px] max-h-32 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PRODUCTS & CATEGORIES -->
+      <div id="mod-products" class="amod-panel hidden space-y-6">
+        <form id="add-prod-form" class="border border-hairline bg-white/70 p-5 space-y-3">
+          <h2 class="font-display text-lg font-medium">Add New Product (Syncs Live to User Home & Shop)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[12.5px]">
+            <input id="np-name" type="text" required placeholder="Product Name" class="bg-alabaster border border-hairline px-3 py-2" />
+            <input id="np-color" type="text" required placeholder="Color (e.g. Onyx Black)" class="bg-alabaster border border-hairline px-3 py-2" />
+            <input id="np-fabric" type="text" required placeholder="Fabric (e.g. 260 GSM Terry)" class="bg-alabaster border border-hairline px-3 py-2" />
+            <select id="np-gender" class="bg-alabaster border border-hairline px-3 py-2"><option>Men</option><option>Women</option><option>Kids</option></select>
+            <select id="np-cat" class="bg-alabaster border border-hairline px-3 py-2"><option value="tees">Oversized Tees</option><option value="shirts">Shirts</option><option value="cargos">Pants & Cargos</option><option value="hoodies">Hoodies</option></select>
+            <select id="np-age" class="bg-alabaster border border-hairline px-3 py-2"><option value="New">Stock Type: New</option><option value="Old">Stock Type: Old / Archive</option></select>
+            <select id="np-img" class="bg-alabaster border border-hairline px-3 py-2">
+              <option value="assets/images/boxy-tee-charcoal.jpg">Image: Charcoal Tee</option>
+              <option value="assets/images/boxy-tee-cobalt.jpg">Image: Cobalt Tee</option>
+              <option value="assets/images/utility-cargo-olive.jpg">Image: Olive Cargo</option>
+              <option value="assets/images/terry-hoodie-bone.jpg">Image: Bone Hoodie</option>
+            </select>
+            <input id="np-price" type="number" required placeholder="Sale Price (₹)" class="bg-alabaster border border-hairline px-3 py-2" />
+            <input id="np-mrp" type="number" required placeholder="MRP (₹)" class="bg-alabaster border border-hairline px-3 py-2" />
+            <input id="np-desc" type="text" required placeholder="Short description" class="bg-alabaster border border-hairline px-3 py-2" />
+          </div>
+          <button type="submit" class="bg-olive text-alabaster px-5 py-2 text-[11px] uppercase tracking-[0.14em]">+ Publish Product</button>
+        </form>
+
+        <div class="overflow-x-auto border border-hairline bg-white/70">
+          <table class="w-full text-left text-[12.5px]">
+            <thead class="border-b border-hairline bg-stone/60 text-[10.5px] uppercase tracking-[0.12em] text-muted">
+              <tr><th class="py-3 px-4">Product</th><th class="py-3 px-4">Tag / Cat</th><th class="py-3 px-4">Base Price</th><th class="py-3 px-4">Product Discount</th><th class="py-3 px-4">Live Storefront Price</th><th class="py-3 px-4">Status</th></tr>
+            </thead>
+            <tbody id="adm-prod-tbody" class="divide-y divide-hairline"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. INVENTORY -->
+      <div id="mod-inventory" class="amod-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border border-hairline bg-white/70 p-4 text-[12.5px]">
+          <div><strong>Bulk Stock Upload (CSV)</strong><span class="block text-muted text-[11.5px]">Format: productId,S,M,L,XL (updates storefront stock immediately)</span></div>
+          <div class="flex items-center gap-2">
+            <input id="csv-upload" type="file" accept=".csv" class="text-[11px]" />
+            <button type="button" onclick="downloadSampleCSV()" class="border border-ink px-3 py-1.5 text-[10.5px] uppercase">Sample CSV</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-hairline bg-white/70">
+          <table class="w-full text-left text-[12.5px]">
+            <thead class="border-b border-hairline bg-stone/60 text-[10.5px] uppercase tracking-[0.12em] text-muted">
+              <tr><th class="py-3 px-4">SKU & Color</th><th class="py-3 px-4">Per-Size Stock (S / M / L / XL)</th><th class="py-3 px-4">Out-of-Stock Toggle</th></tr>
+            </thead>
+            <tbody id="adm-inv-tbody" class="divide-y divide-hairline"></tbody>
+          </table>
+        </div>
+
+        <div class="border border-hairline bg-white/70 p-5">
+          <h3 class="font-display text-base font-medium mb-3">Stock History Log</h3>
+          <div id="adm-stock-hist" class="divide-y divide-hairline text-[12px] max-h-48 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- 5. ORDERS -->
+      <div id="mod-orders" class="amod-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <select id="ord-filter" class="bg-white border border-hairline px-3 py-2 text-[12.5px]">
+            <option value="all">Filter Status: All Orders</option>
+            <option>Confirmed</option><option>Packed</option><option>Shipped</option><option>Out for Delivery</option><option>Delivered</option><option>Return Requested</option><option>Refunded</option><option>Cancelled</option>
+          </select>
+          <p class="text-[12px] text-muted">Status & Tracking ID changes sync live to Customer's My Orders page.</p>
+        </div>
+        <div class="overflow-x-auto border border-hairline bg-white/70">
+          <table class="w-full text-left text-[12px]">
+            <thead class="border-b border-hairline bg-stone/60 text-[10.5px] uppercase tracking-[0.12em] text-muted">
+              <tr><th class="py-3 px-3">Order</th><th class="py-3 px-3">Customer</th><th class="py-3 px-3">Courier & AWB</th><th class="py-3 px-3">Status</th><th class="py-3 px-3">Docs</th></tr>
+            </thead>
+            <tbody id="adm-ord-tbody" class="divide-y divide-hairline"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. CUSTOMERS, RETURNS, SUPPORT TICKETS & REVIEW MODERATION -->
+      <div id="mod-customers" class="amod-panel hidden space-y-6">
+        <div class="border border-hairline bg-white/70 p-5 space-y-3">
+          <h3 class="font-display text-lg font-medium">Return / Exchange Requests & Refunds</h3>
+          <div id="adm-returns-list" class="divide-y divide-hairline text-[12.5px]"></div>
+        </div>
+
+        <div class="border border-hairline bg-white/70 p-5 space-y-3">
+          <h3 class="font-display text-lg font-medium">Customer Support Tickets</h3>
+          <div id="adm-tickets-list" class="divide-y divide-hairline text-[12.5px]"></div>
+        </div>
+
+        <div class="border border-hairline bg-white/70 p-5 space-y-3">
+          <h3 class="font-display text-lg font-medium">Review Moderation (Approve to Publish on Product Page)</h3>
+          <div id="adm-reviews-list" class="divide-y divide-hairline text-[12.5px]"></div>
+        </div>
+
+        <div class="border border-hairline bg-white/70 p-5 space-y-3">
+          <h3 class="font-display text-lg font-medium">Customer Directory</h3>
+          <div id="adm-cust-list" class="divide-y divide-hairline text-[12.5px]"></div>
+        </div>
+      </div>
+
+      <!-- 7. MARKETING (Product & Category Discounts, Coupons, Home Banners, Email/WhatsApp Campaigns, SEO) -->
+      <div id="mod-marketing" class="amod-panel hidden space-y-6">
+        <!-- CATEGORIZED & SPECIFIC PRODUCT DISCOUNT ENGINE -->
+        <div class="border border-olive/40 bg-white/80 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.16em] text-olive font-medium">Live Price Markdown Engine</p>
+              <h3 class="font-display text-lg font-medium">Product & Category Discounts (Old, New, Shirts, Pants, Hoodies, Men/Women/Kids)</h3>
+            </div>
+            <span class="text-[11px] text-muted">Active rules automatically strike through old price & show discounted price live!</span>
+          </div>
+
+          <form id="mkt-disc-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-[12px]">
+            <input id="md-name" type="text" required placeholder="Offer Name (e.g. Old Stock Sale)" class="lg:col-span-2 bg-alabaster border border-hairline px-3 py-2" />
+            <select id="md-scope-type" class="bg-alabaster border border-hairline px-2.5 py-2">
+              <option value="stockAge">Target: New / Old Stock</option>
+              <option value="category">Target: Clothing Category</option>
+              <option value="gender">Target: Gender (Men/Women/Kids)</option>
+              <option value="product">Target: Specific Product</option>
+              <option value="all">Target: All Products</option>
+            </select>
+            <select id="md-scope-val" class="bg-alabaster border border-hairline px-2.5 py-2"></select>
+            <div class="flex gap-1">
+              <select id="md-type" class="bg-alabaster border border-hairline px-2 py-2"><option value="percent">% Off</option><option value="flat">₹ Off</option></select>
+              <input id="md-val" type="number" min="1" required placeholder="20" class="w-full bg-alabaster border border-hairline px-2.5 py-2" />
+            </div>
+            <button type="submit" class="bg-olive hover:bg-olive-dark text-alabaster px-4 py-2 text-[11px] font-medium uppercase tracking-[0.12em]">+ Add Discount</button>
+          </form>
+
+          <div id="adm-disc-rules" class="divide-y divide-hairline text-[12.5px] pt-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form id="mkt-banner-form" class="border border-hairline bg-white/70 p-5 space-y-3 text-[12.5px]">
+            <h3 class="font-display text-lg font-medium">Home Banners & Sale Offers CMS</h3>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Announcement Bar</label><input id="mb-ann" type="text" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Hero Headline</label><input id="mb-head" type="text" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Hero Subtext</label><textarea id="mb-sub" rows="2" class="w-full bg-alabaster border border-hairline px-3 py-2"></textarea></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">SEO Meta Title</label><input id="mb-seo-t" type="text" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            <button type="submit" class="bg-olive text-alabaster px-5 py-2 text-[11px] uppercase tracking-[0.14em]">Publish Banners & SEO</button>
+          </form>
+
+          <div class="space-y-5">
+            <form id="mkt-coupon-form" class="border border-hairline bg-white/70 p-5 space-y-3 text-[12.5px]">
+              <h3 class="font-display text-lg font-medium">Coupons & Discount Codes</h3>
+              <div class="grid grid-cols-3 gap-2">
+                <input id="mc-code" type="text" required placeholder="CODE" class="bg-alabaster border border-hairline px-2.5 py-1.5 uppercase" />
+                <select id="mc-type" class="bg-alabaster border border-hairline px-2 py-1.5"><option value="percent">% Off</option><option value="flat">₹ Flat</option></select>
+                <input id="mc-val" type="number" required placeholder="Value" class="bg-alabaster border border-hairline px-2.5 py-1.5" />
+              </div>
+              <button type="submit" class="border border-ink px-4 py-1.5 text-[10.5px] uppercase hover:bg-ink hover:text-alabaster">+ Create Coupon</button>
+              <div id="adm-coupons" class="divide-y divide-hairline pt-2"></div>
+            </form>
+
+            <form id="mkt-camp-form" class="border border-hairline bg-white/70 p-5 space-y-3 text-[12.5px]">
+              <h3 class="font-display text-lg font-medium">Email / WhatsApp Campaign</h3>
+              <div class="flex gap-2">
+                <select id="camp-ch" class="bg-alabaster border border-hairline px-2 py-1.5"><option>WhatsApp + Email</option><option>WhatsApp Only</option><option>Email Only</option></select>
+                <input id="camp-title" type="text" required placeholder="Campaign title (e.g. Weekend Drop)" class="flex-1 bg-alabaster border border-hairline px-2.5 py-1.5" />
+              </div>
+              <button type="submit" class="bg-ink text-alabaster px-4 py-1.5 text-[10.5px] uppercase">Send Broadcast</button>
+              <div id="adm-camps" class="divide-y divide-hairline text-[11.5px] pt-1"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. PAYMENTS & REPORTS -->
+      <div id="mod-payments" class="amod-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-[12px]">
+            <select id="pay-filter" class="bg-white border border-hairline px-3 py-2"><option value="all">All Payment Modes</option><option>UPI</option><option>Card</option><option>Net Banking</option><option>COD</option></select>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="exportGSTReportCSV()" class="bg-olive text-alabaster px-4 py-2 text-[11px] uppercase tracking-[0.12em]">Export Excel / CSV</button>
+            <button type="button" onclick="window.print()" class="border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.12em]">Export PDF (Print)</button>
+          </div>
+        </div>
+
+        <div id="pay-settlements" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+
+        <div class="overflow-x-auto border border-hairline bg-white/70">
+          <table class="w-full text-left text-[12px]">
+            <thead class="border-b border-hairline bg-stone/60 text-[10.5px] uppercase tracking-[0.12em] text-muted">
+              <tr><th class="py-3 px-4">Order</th><th class="py-3 px-4">Mode</th><th class="py-3 px-4">Settlement</th><th class="py-3 px-4">GST (12%)</th><th class="py-3 px-4">Amount</th></tr>
+            </thead>
+            <tbody id="adm-pay-tbody" class="divide-y divide-hairline"></tbody>
+          </table>
+        </div>
+
+        <div class="border border-hairline bg-white/70 p-5">
+          <h3 class="font-display text-base font-medium mb-2">Refund Log</h3>
+          <div id="adm-refund-log" class="divide-y divide-hairline text-[12px]"></div>
+        </div>
+      </div>
+
+      <!-- 9. CONTENT & SETTINGS -->
+      <div id="mod-settings" class="amod-panel hidden space-y-6">
+        <form id="set-static-form" class="border border-hairline bg-white/70 p-5 space-y-3 text-[12.5px]">
+          <h3 class="font-display text-lg font-medium">Edit Static Pages (Live Syncs to pages.html)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div><label class="block text-[10px] uppercase text-muted mb-1">About Us</label><textarea id="st-about" rows="2" class="w-full bg-alabaster border border-hairline p-2"></textarea></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">FAQ</label><textarea id="st-faq" rows="2" class="w-full bg-alabaster border border-hairline p-2"></textarea></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Shipping Policy</label><textarea id="st-ship" rows="2" class="w-full bg-alabaster border border-hairline p-2"></textarea></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Return & Refund Policy</label><textarea id="st-ret" rows="2" class="w-full bg-alabaster border border-hairline p-2"></textarea></div>
+          </div>
+          <button type="submit" class="bg-olive text-alabaster px-5 py-2 text-[11px] uppercase tracking-[0.14em]">Save Static Pages</button>
+        </form>
+
+        <form id="set-store-form" class="border border-hairline bg-white/70 p-5 space-y-3 text-[12.5px]">
+          <h3 class="font-display text-lg font-medium">Store Details, Shipping Rates, Pincodes & Tax/GST</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Brand Logo Text</label><input id="ss-brand" type="text" class="w-full bg-alabaster border border-hairline px-2.5 py-1.5" /></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">GST Rate (%)</label><input id="ss-gst" type="number" class="w-full bg-alabaster border border-hairline px-2.5 py-1.5" /></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Free Shipping Over (₹)</label><input id="ss-free" type="number" class="w-full bg-alabaster border border-hairline px-2.5 py-1.5" /></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Express Fee (₹)</label><input id="ss-exp" type="number" class="w-full bg-alabaster border border-hairline px-2.5 py-1.5" /></div>
+          </div>
+          <div><label class="block text-[10px] uppercase text-muted mb-1">Serviceable Pincode Prefixes</label><input id="ss-pins" type="text" class="w-full bg-alabaster border border-hairline px-2.5 py-1.5" /></div>
+          <button type="submit" class="border border-ink px-5 py-2 text-[11px] uppercase hover:bg-ink hover:text-alabaster">Update Store Settings</button>
+        </form>
+
+        <div class="border border-hairline bg-white/70 p-5">
+          <h3 class="font-display text-lg font-medium mb-3">Staff Accounts & Roles (RBAC)</h3>
+          <div id="adm-staff-list" class="divide-y divide-hairline text-[12.5px]"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script>
+    // Role-Protected Auth Guard
+    const session = DCStore.state.adminSession;
+    if (!session) {
+      window.location.href = 'admin-login.html';
+    } else {
+      document.getElementById('adm-role-badge').textContent = `${session.role} · ${session.name}`;
+      document.getElementById('adm-logout-btn').addEventListener('click', () => {
+        DCStore.state.adminSession = null; DCStore.save(); window.location.href = 'admin-login.html';
+      });
+
+      // Role permissions map
+      const rolePerms = {
+        Owner: ['dashboard','products','inventory','orders','customers','marketing','payments','settings'],
+        Manager: ['dashboard','products','inventory','orders','customers','marketing','payments'],
+        Staff: ['dashboard','inventory','orders']
+      };
+      const allowed = rolePerms[session.role] || rolePerms.Staff;
+
+      // Mark locked tabs for lower roles
+      document.querySelectorAll('.amod-btn').forEach(btn => {
+        const mod = btn.dataset.mod;
+        if (!allowed.includes(mod)) {
+          btn.classList.add('opacity-40', 'cursor-not-allowed');
+          btn.textContent += ' 🔒';
+        }
+        btn.addEventListener('click', () => {
+          if (!allowed.includes(mod)) { DCStore.showToast(`Access restricted for ${session.role} role`); return; }
+          document.querySelectorAll('.amod-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`mod-${mod}`).classList.remove('hidden');
+          document.querySelectorAll('.amod-btn').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('bg-ink', on); b.classList.toggle('text-alabaster', on); b.classList.toggle('font-medium', on);
+          });
+          if (mod === 'dashboard') renderDashboard();
+        });
+      });
+
+      // 2. DASHBOARD
+      let dashChart;
+      function renderDashboard() {
+        const rev = DCStore.state.orders.reduce((s, o) => s + (o.status !== 'Cancelled' ? o.total : 0), 0);
+        const pendingShip = DCStore.state.orders.filter(o => ['Confirmed','Packed'].includes(o.status)).length;
+        const pendingRet = DCStore.state.returns.filter(r => r.status === 'Pending Review').length;
+        let lowStockItems = [];
+        DCStore.state.products.forEach(p => Object.entries(p.stock || {}).forEach(([sz, q]) => { if (q <= 4) lowStockItems.push(`${p.name} (${p.color} / ${sz}): ${q} left`); }));
+
+        document.getElementById('dash-kpis').innerHTML = `
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase tracking-wider text-muted">Total Sales</p><p class="font-display text-2xl font-medium mt-1">${DCStore.formatINR(rev + 148200)}</p></div>
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase tracking-wider text-muted">Total Orders</p><p class="font-display text-2xl font-medium mt-1">${DCStore.state.orders.length + 68}</p></div>
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase tracking-wider text-muted">Visitors / Conversion</p><p class="font-display text-2xl font-medium mt-1">3,420 · 4.2%</p></div>
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase tracking-wider text-muted">Low Stock Alerts</p><p class="font-display text-2xl font-medium mt-1 text-amber-700">${lowStockItems.length}</p></div>
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase tracking-wider text-muted">Pending Shipments</p><p class="font-display text-2xl font-medium mt-1">${pendingShip}</p></div>
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase tracking-wider text-muted">Pending Returns</p><p class="font-display text-2xl font-medium mt-1">${pendingRet}</p></div>`;
+
+        document.getElementById('dash-alerts').innerHTML = lowStockItems.length
+          ? lowStockItems.slice(0, 4).map(t => `<p class="px-3 py-1.5 bg-amber-50 border border-amber-200 text-amber-900">⚠ ${t}</p>`).join('')
+          : '<p class="text-olive">All SKU sizes healthy.</p>';
+
+        document.getElementById('dash-logs').innerHTML = DCStore.state.activityLogs.slice(0, 8).map(l =>
+          `<div class="py-1.5 flex justify-between gap-2"><span><strong>${l.actor}</strong>: ${l.action}</span><span class="text-muted shrink-0">${l.time}</span></div>`).join('');
+
+        const ctx = document.getElementById('dash-chart');
+        if (dashChart) dashChart.destroy();
+        dashChart = new Chart(ctx, {
+          type: 'line',
+          data: { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Today'], datasets: [{ data: [18400,22900,19600,27400,31200,28700,19500+rev], borderColor:'#2E4A35', backgroundColor:'rgba(46,74,53,0.08)', fill:true, tension:0.3 }] },
+          options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } }
+        });
+      }
+
+      // 3. PRODUCTS & CATEGORIES
+      function renderProducts() {
+        document.getElementById('adm-prod-tbody').innerHTML = DCStore.state.products.map(p => {
+          const pr = DCStore.getPricing(p);
+          return `
+          <tr>
+            <td class="py-3 px-4 flex items-center gap-3"><img src="${p.image}" class="w-10 h-12 object-cover bg-stone shrink-0" /><div><p class="font-medium">${p.name}</p><p class="text-[11px] text-muted">${p.gender} · ${p.color}</p></div></td>
+            <td class="py-3 px-4 space-y-1">
+              <select data-page="${p.id}" class="border border-hairline px-1.5 py-0.5 text-[11px] bg-alabaster block">
+                <option value="New" ${(p.stockAge||'New')==='New'?'selected':''}>New</option>
+                <option value="Old" ${p.stockAge==='Old'?'selected':''}>Old / Archive</option>
+              </select>
+              <span class="text-[10.5px] text-muted uppercase">${p.category}</span>
+            </td>
+            <td class="py-3 px-4"><input type="number" data-pprice="${p.id}" value="${p.price}" class="w-20 border border-hairline px-2 py-1 text-[12px]" /></td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-1">
+                <select data-pdistype="${p.id}" class="border border-hairline px-1 py-1 text-[11px] bg-alabaster">
+                  <option value="none" ${(p.customDiscountType||'none')==='none'?'selected':''}>None</option>
+                  <option value="percent" ${p.customDiscountType==='percent'?'selected':''}>% Off</option>
+                  <option value="flat" ${p.customDiscountType==='flat'?'selected':''}>₹ Off</option>
+                </select>
+                <input type="number" min="0" data-pdisval="${p.id}" value="${p.customDiscountValue||0}" class="w-14 border border-hairline px-1.5 py-1 text-[11px]" />
+              </div>
+            </td>
+            <td class="py-3 px-4 tabular-nums">
+              <span class="font-semibold ${pr.hasAdminDiscount?'text-olive':'text-ink'}">${DCStore.formatINR(pr.finalPrice)}</span>
+              ${pr.oldPrice ? `<span class="text-[11px] text-muted line-through ml-1">${DCStore.formatINR(pr.oldPrice)}</span>` : ''}
+              ${pr.hasAdminDiscount ? `<span class="block text-[10px] text-olive">${pr.discountPct}% OFF · ${pr.discountLabel}</span>` : ''}
+            </td>
+            <td class="py-3 px-4 space-y-1">
+              <button type="button" onclick="togglePub('${p.id}')" class="block px-2 py-0.5 text-[10px] uppercase border ${p.published!==false?'border-olive text-olive':'border-hairline text-muted'}">${p.published!==false?'Published':'Hidden'}</button>
+              <button type="button" onclick="deleteProd('${p.id}')" class="text-red-700 underline text-[10.5px]">Delete</button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+      window.togglePub = (id) => { const p = DCStore.state.products.find(x => x.id === id); if (p) { p.published = p.published === false ? true : false; DCStore.save(); renderProducts(); DCStore.showToast(`Product ${p.published?'published':'hidden'} on storefront`); } };
+      window.deleteProd = (id) => { DCStore.state.products = DCStore.state.products.filter(x => x.id !== id); DCStore.save(); renderProducts(); renderInventory(); DCStore.showToast('Product deleted'); };
+      document.getElementById('add-prod-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('np-name').value.trim();
+        const color = document.getElementById('np-color').value.trim();
+        const newP = {
+          id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-3),
+          name, color, colorHex: '#2E4A35',
+          gender: document.getElementById('np-gender').value,
+          category: document.getElementById('np-cat').value,
+          stockAge: document.getElementById('np-age').value,
+          customDiscountType: 'none',
+          customDiscountValue: 0,
+          collection: 'New Arrivals', brand: 'DC Studio',
+          fabric: document.getElementById('np-fabric').value.trim(),
+          price: Number(document.getElementById('np-price').value),
+          compareAt: Number(document.getElementById('np-mrp').value),
+          tag: 'New', isBestSeller: false, isTrending: true, onSale: true, published: true,
+          sizes: ['S','M','L','XL'], stock: { S:10, M:15, L:12, XL:8 },
+          image: document.getElementById('np-img').value,
+          gallery: [document.getElementById('np-img').value],
+          description: document.getElementById('np-desc').value.trim()
+        };
+        DCStore.state.products.unshift(newP);
+        DCStore.logActivity(session.name, `Added product "${name}" (${newP.gender}).`);
+        DCStore.save(); e.target.reset(); renderProducts(); renderInventory(); DCStore.showToast('Product published live to Storefront!');
+      });
+
+      // 4. INVENTORY
+      function renderInventory() {
+        document.getElementById('adm-inv-tbody').innerHTML = DCStore.state.products.map(p => {
+          const total = Object.values(p.stock || {}).reduce((a,b)=>a+b, 0);
+          return `
+            <tr>
+              <td class="py-3 px-4"><p class="font-medium">${p.name}</p><p class="text-[11px] text-muted">${p.id} · ${p.color}</p></td>
+              <td class="py-3 px-4"><div class="flex gap-2">${p.sizes.map(sz => `<label class="text-center"><span class="block text-[9px] text-muted">${sz}</span><input type="number" min="0" data-pstock="${p.id}" data-sz="${sz}" value="${p.stock[sz]??0}" class="w-12 text-center border border-hairline py-0.5" /></label>`).join('')}</div></td>
+              <td class="py-3 px-4"><button type="button" onclick="toggleOOS('${p.id}')" class="px-2.5 py-1 text-[10px] uppercase border ${total===0?'border-red-400 text-red-700':'border-hairline hover:border-ink'}">${total===0?'Restock All (10)':'Mark Out of Stock'}</button></td>
+            </tr>`;
+        }).join('');
+        document.getElementById('adm-stock-hist').innerHTML = DCStore.state.stockHistory.map(h =>
+          `<div class="py-1.5 flex justify-between gap-2"><span><strong>${h.sku}</strong> (${h.change}) — ${h.note}</span><span class="text-muted">${h.time} · ${h.actor}</span></div>`).join('');
+      }
+      window.toggleOOS = (id) => {
+        const p = DCStore.state.products.find(x => x.id === id);
+        if (!p) return;
+        const tot = Object.values(p.stock).reduce((a,b)=>a+b, 0);
+        const val = tot === 0 ? 10 : 0;
+        p.sizes.forEach(sz => p.stock[sz] = val);
+        DCStore.logStock(p.id, val === 0 ? 'ALL=0' : 'ALL=10', val === 0 ? 'Marked Out of Stock' : 'Quick Restock', session.name);
+        DCStore.save(); renderInventory(); renderDashboard(); DCStore.showToast(`Inventory updated for ${p.name}`);
+      };
+      window.downloadSampleCSV = () => {
+        const csv = 'productId,S,M,L,XL\nboxy-tee-charcoal,20,25,20,10\nutility-cargo-olive,12,18,14,8';
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'sample-inventory.csv'; a.click();
+      };
+      document.getElementById('csv-upload').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const lines = reader.result.trim().split(/\r?\n/).slice(1);
+          let count = 0;
+          lines.forEach(ln => {
+            const [id, s, m, l, xl] = ln.split(',').map(x => x.trim());
+            const p = DCStore.state.products.find(x => x.id === id);
+            if (p) { p.stock = { S:Number(s)||0, M:Number(m)||0, L:Number(l)||0, XL:Number(xl)||0 }; count++; }
+          });
+          DCStore.logStock('CSV Bulk', `${count} SKUs`, 'Bulk CSV upload', session.name);
+          DCStore.save(); renderInventory(); DCStore.showToast(`Updated ${count} products from CSV`);
+        };
+        reader.readAsText(file);
+      });
+
+      // 5. ORDERS
+      function renderOrders() {
+        const f = document.getElementById('ord-filter').value;
+        const statuses = ['Confirmed','Packed','Shipped','Out for Delivery','Delivered','Return Requested','Refunded','Cancelled'];
+        const couriers = ['BlueDart Air','Delhivery','Shiprocket Mumbai'];
+        const list = f === 'all' ? DCStore.state.orders : DCStore.state.orders.filter(o => o.status === f);
+        document.getElementById('adm-ord-tbody').innerHTML = list.map(o => `
+          <tr>
+            <td class="py-3 px-3"><p class="font-medium">#${o.id}</p><p class="text-[11px] text-muted">${o.date} · ${DCStore.formatINR(o.total)}</p></td>
+            <td class="py-3 px-3"><p class="font-medium">${o.customer} <span class="text-[10.5px] font-normal text-muted">${o.phone || ''}${o.altPhone ? ' / Alt: ' + o.altPhone : ''}</span></p><p class="text-[10.5px] text-muted max-w-[230px]">${o.addressLine1 ? o.addressLine1 + (o.addressLine2 ? ', ' + o.addressLine2 : '') : (o.address || o.city)}</p><p class="text-[11px] text-ink/85 mt-0.5 max-w-[230px]">${o.items}</p></td>
+            <td class="py-3 px-3 space-y-1">
+              <select data-ocour="${o.id}" class="border border-hairline px-1.5 py-0.5 text-[11px] bg-alabaster block w-full">${couriers.map(c=>`<option ${o.courier===c?'selected':''}>${c}</option>`).join('')}</select>
+              <input type="text" data-oawb="${o.id}" value="${o.awb}" class="border border-hairline px-1.5 py-0.5 text-[11px] font-mono w-full" />
+            </td>
+            <td class="py-3 px-3"><select data-ostatus="${o.id}" class="border border-hairline px-2 py-1 text-[11.5px] bg-alabaster">${statuses.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+            <td class="py-3 px-3 space-y-1 text-[11px]">
+              <button type="button" onclick="DCStore.openPrintableInvoice('${o.id}','invoice')" class="block underline text-olive">Print Invoice</button>
+              <button type="button" onclick="DCStore.openPrintableInvoice('${o.id}','slip')" class="block underline text-ink">Packing Slip</button>
+            </td>
+          </tr>`).join('');
+      }
+      document.getElementById('ord-filter').addEventListener('change', renderOrders);
+
+      // 6. CUSTOMERS, RETURNS, TICKETS & REVIEWS
+      function renderCustomersAndSupport() {
+        document.getElementById('adm-returns-list').innerHTML = DCStore.state.returns.length
+          ? DCStore.state.returns.map(r => `
+            <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+              <div><p class="font-medium">${r.id} · Order #${r.orderId} (${r.customer})</p><p class="text-muted text-[12px]">${r.reason} · ${DCStore.formatINR(r.amount)} · <strong>${r.status}</strong></p></div>
+              <div class="flex gap-2">
+                <button type="button" onclick="resolveReturn('${r.id}','Approved & Refunded')" class="px-2.5 py-1 text-[10px] uppercase bg-olive text-alabaster">Approve & Refund</button>
+                <button type="button" onclick="resolveReturn('${r.id}','Rejected')" class="px-2.5 py-1 text-[10px] uppercase border border-red-300 text-red-700">Reject</button>
+              </div>
+            </div>`).join('')
+          : '<p class="text-muted py-2">No open return/exchange requests.</p>';
+
+        document.getElementById('adm-tickets-list').innerHTML = DCStore.state.tickets.map(t => `
+          <div class="py-3 space-y-2">
+            <div class="flex justify-between"><span class="font-medium">${t.id} — ${t.subject} (${t.customer})</span><span class="text-[10px] uppercase px-2 py-0.5 border border-olive text-olive">${t.status}</span></div>
+            <p class="text-muted text-[12px]">${t.message}</p>
+            <div class="flex gap-2"><input id="rep-${t.id}" type="text" value="${t.reply||''}" placeholder="Type reply to customer..." class="flex-1 bg-alabaster border border-hairline px-2.5 py-1 text-[12px]" /><button type="button" onclick="replyTicket('${t.id}')" class="border border-ink px-3 py-1 text-[10px] uppercase">Send & Resolve</button></div>
+          </div>`).join('');
+
+        document.getElementById('adm-reviews-list').innerHTML = DCStore.state.reviews.map(r => `
+          <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div><p class="font-medium">${r.customer} (${'★'.repeat(r.rating)}) · <span class="text-olive">${r.status}</span></p><p class="text-muted text-[12px]">“${r.text}”</p></div>
+            <div class="flex gap-2">
+              <button type="button" onclick="modReview('${r.id}','Approved')" class="px-2.5 py-1 text-[10px] uppercase border border-olive text-olive">Approve</button>
+              <button type="button" onclick="modReview('${r.id}','Hidden')" class="px-2.5 py-1 text-[10px] uppercase border border-hairline text-muted">Hide</button>
+            </div>
+          </div>`).join('');
+
+        document.getElementById('adm-cust-list').innerHTML = DCStore.state.customers.map(c =>
+          `<div class="py-2.5 flex justify-between"><span><strong>${c.name}</strong> (${c.email} · ${c.city})</span><span>${c.orders} orders · <strong>${DCStore.formatINR(c.spend)}</strong></span></div>`).join('');
+      }
+      window.resolveReturn = (rid, status) => {
+        const r = DCStore.state.returns.find(x => x.id === rid); if (!r) return;
+        r.status = status;
+        const ord = DCStore.state.orders.find(o => o.id === r.orderId);
+        if (ord && status.includes('Refunded')) {
+          ord.status = 'Refunded';
+          DCStore.state.refundLogs.unshift({ id:'REF-'+Math.floor(100+Math.random()*900), orderId:ord.id, customer:ord.customer, method:`${ord.payment} Refund`, amount:ord.total, status:'Processed', date:'Today' });
+        }
+        DCStore.logActivity(session.name, `Return ${rid} marked ${status}.`);
+        DCStore.save(); renderCustomersAndSupport(); renderOrders(); renderPayments(); DCStore.showToast(`Return ${rid} updated`);
+      };
+      window.replyTicket = (tid) => {
+        const t = DCStore.state.tickets.find(x => x.id === tid); if (!t) return;
+        t.reply = document.getElementById('rep-' + tid).value.trim() || 'Resolved by Mumbai support desk.';
+        t.status = 'Resolved';
+        DCStore.save(); renderCustomersAndSupport(); DCStore.showToast('Reply synced to customer account');
+      };
+      window.modReview = (id, st) => {
+        const r = DCStore.state.reviews.find(x => x.id === id); if (!r) return;
+        r.status = st; DCStore.save(); renderCustomersAndSupport(); DCStore.showToast(`Review ${st}`);
+      };
+
+
+      // Populate Discount Scope Values dynamically
+      function populateDiscScopeVal() {
+        const st = document.getElementById('md-scope-type').value;
+        const sv = document.getElementById('md-scope-val');
+        if (st === 'stockAge') {
+          sv.innerHTML = '<option value="Old">Old / Archive Stock</option><option value="New">New Arrivals</option>';
+        } else if (st === 'category') {
+          sv.innerHTML = '<option value="shirts-tees">Shirts & Tees</option><option value="shirts">Shirts Only</option><option value="tees">Oversized Tees Only</option><option value="pants">Pants & Cargos</option><option value="hoodies">Hoodies</option>';
+        } else if (st === 'gender') {
+          sv.innerHTML = '<option value="Men">Men</option><option value="Women">Women</option><option value="Kids">Kids</option>';
+        } else if (st === 'product') {
+          sv.innerHTML = DCStore.state.products.map(p => `<option value="${p.id}">${p.name} (${p.color})</option>`).join('');
+        } else {
+          sv.innerHTML = '<option value="all">Entire Store</option>';
+        }
+      }
+      document.getElementById('md-scope-type').addEventListener('change', populateDiscScopeVal);
+
+      function renderDiscountRules() {
+        populateDiscScopeVal();
+        const rules = DCStore.state.discountRules || [];
+        document.getElementById('adm-disc-rules').innerHTML = rules.length
+          ? rules.map(r => `
+            <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-medium">${r.name} <span class="text-olive ml-1">(${r.type==='percent' ? r.value + '% OFF' : '₹' + r.value + ' OFF'})</span></p>
+                <p class="text-[11px] text-muted">Applies to: <strong>${r.scopeType}</strong> → <strong>${r.scopeValue}</strong></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleDiscRule('${r.id}')" class="px-2.5 py-1 text-[10px] uppercase border ${r.active ? 'border-olive bg-olive text-alabaster' : 'border-hairline text-muted'}">${r.active ? 'Active' : 'Paused'}</button>
+                <button type="button" onclick="deleteDiscRule('${r.id}')" class="text-[11px] text-red-700 underline">Delete</button>
+              </div>
+            </div>`).join('')
+          : '<p class="text-muted py-2">No discount rules yet. Add one above to strike through prices on the storefront.</p>';
+      }
+      window.toggleDiscRule = (id) => {
+        const r = (DCStore.state.discountRules || []).find(x => x.id === id);
+        if (r) { r.active = !r.active; DCStore.save(); renderDiscountRules(); renderProducts(); DCStore.showToast(`Discount "${r.name}" ${r.active ? 'activated live' : 'paused'}`); }
+      };
+      window.deleteDiscRule = (id) => {
+        DCStore.state.discountRules = (DCStore.state.discountRules || []).filter(x => x.id !== id);
+        DCStore.save(); renderDiscountRules(); renderProducts(); DCStore.showToast('Discount rule removed');
+      };
+      document.getElementById('mkt-disc-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rule = {
+          id: 'DISC-' + Date.now().toString().slice(-4),
+          name: document.getElementById('md-name').value.trim(),
+          scopeType: document.getElementById('md-scope-type').value,
+          scopeValue: document.getElementById('md-scope-val').value,
+          type: document.getElementById('md-type').value,
+          value: Number(document.getElementById('md-val').value),
+          active: true
+        };
+        DCStore.state.discountRules = DCStore.state.discountRules || [];
+        DCStore.state.discountRules.unshift(rule);
+        DCStore.logActivity(session.name, `Created live discount "${rule.name}" (${rule.type==='percent'?rule.value+'%':'₹'+rule.value} off on ${rule.scopeValue}).`);
+        DCStore.save(); e.target.reset(); renderDiscountRules(); renderProducts();
+        DCStore.showToast(`Discount "${rule.name}" is now LIVE on the storefront!`);
+      });
+
+      // 7. MARKETING
+      function renderMarketing() {
+        renderDiscountRules();
+        document.getElementById('mb-ann').value = DCStore.state.cms.announcement;
+        document.getElementById('mb-head').value = DCStore.state.cms.headline;
+        document.getElementById('mb-sub').value = DCStore.state.cms.subtext;
+        document.getElementById('mb-seo-t').value = DCStore.state.seo.title;
+        document.getElementById('adm-coupons').innerHTML = DCStore.state.coupons.map(c => `
+          <div class="py-2 flex items-center justify-between">
+            <span><strong>${c.code}</strong> (${c.type==='percent'?c.value+'%':'₹'+c.value} off · ${c.uses} uses)</span>
+            <button type="button" onclick="toggleCoupon('${c.code}')" class="px-2 py-0.5 text-[10px] uppercase border ${c.active?'border-olive text-olive':'border-hairline text-muted'}">${c.active?'Active':'Paused'}</button>
+          </div>`).join('');
+        document.getElementById('adm-camps').innerHTML = DCStore.state.campaigns.map(c =>
+          `<div class="py-1.5 flex justify-between"><span><strong>${c.title}</strong> (${c.channel})</span><span class="text-muted">${c.sentAt}</span></div>`).join('');
+      }
+      window.toggleCoupon = (code) => { const c = DCStore.state.coupons.find(x=>x.code===code); if (c) { c.active=!c.active; DCStore.save(); renderMarketing(); } };
+      document.getElementById('mkt-banner-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        DCStore.state.cms.announcement = document.getElementById('mb-ann').value.trim();
+        DCStore.state.cms.headline = document.getElementById('mb-head').value.trim();
+        DCStore.state.cms.subtext = document.getElementById('mb-sub').value.trim();
+        DCStore.state.seo.title = document.getElementById('mb-seo-t').value.trim();
+        DCStore.logActivity(session.name, 'Published updated Home Banners & SEO.');
+        DCStore.save(); DCStore.showToast('Banners & SEO published live!');
+      });
+      document.getElementById('mkt-coupon-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('mc-code').value.trim().toUpperCase();
+        DCStore.state.coupons.unshift({ code, type:document.getElementById('mc-type').value, value:Number(document.getElementById('mc-val').value), active:true, uses:0, minCart:0 });
+        DCStore.save(); e.target.reset(); renderMarketing(); DCStore.showToast(`Coupon ${code} created`);
+      });
+      document.getElementById('mkt-camp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        DCStore.state.campaigns.unshift({ id:'CMP-'+Date.now(), channel:document.getElementById('camp-ch').value, title:document.getElementById('camp-title').value.trim(), sentAt:'Just now' });
+        DCStore.save(); e.target.reset(); renderMarketing(); DCStore.showToast('Campaign broadcast sent!');
+      });
+
+      // 8. PAYMENTS & GST REPORTS
+      function renderPayments() {
+        const pf = document.getElementById('pay-filter').value;
+        const list = pf === 'all' ? DCStore.state.orders : DCStore.state.orders.filter(o => o.payment === pf);
+        const settled = list.filter(o => o.paymentStatus === 'Settled').reduce((s,o)=>s+o.total, 0);
+        const cod = list.filter(o => o.payment === 'COD').reduce((s,o)=>s+o.total, 0);
+        const gstTot = list.reduce((s,o)=>s+(o.gstAmount||Math.round(o.total*0.107)), 0);
+        const refTot = DCStore.state.refundLogs.reduce((s,r)=>s+r.amount, 0);
+        document.getElementById('pay-settlements').innerHTML = `
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase text-muted">Settled (Prepaid)</p><p class="font-display text-xl font-medium mt-1">${DCStore.formatINR(settled)}</p></div>
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase text-muted">Pending COD</p><p class="font-display text-xl font-medium mt-1">${DCStore.formatINR(cod)}</p></div>
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase text-muted">GST Collected</p><p class="font-display text-xl font-medium mt-1">${DCStore.formatINR(gstTot)}</p></div>
+          <div class="border border-hairline bg-white/70 p-4"><p class="text-[10px] uppercase text-muted">Total Refunds</p><p class="font-display text-xl font-medium mt-1">${DCStore.formatINR(refTot)}</p></div>`;
+        document.getElementById('adm-pay-tbody').innerHTML = list.map(o => `
+          <tr><td class="py-2.5 px-4 font-medium">#${o.id}</td><td class="py-2.5 px-4">${o.payment}</td><td class="py-2.5 px-4">${o.paymentStatus||'Settled'}</td><td class="py-2.5 px-4 tabular-nums">${DCStore.formatINR(o.gstAmount||Math.round(o.total*0.107))}</td><td class="py-2.5 px-4 font-medium tabular-nums">${DCStore.formatINR(o.total)}</td></tr>`).join('');
+        document.getElementById('adm-refund-log').innerHTML = DCStore.state.refundLogs.map(r =>
+          `<div class="py-2 flex justify-between"><span><strong>${r.id}</strong> · #${r.orderId} (${r.customer}) · ${r.method}</span><span>${DCStore.formatINR(r.amount)} (${r.status})</span></div>`).join('');
+      }
+      document.getElementById('pay-filter').addEventListener('change', renderPayments);
+      window.exportGSTReportCSV = () => {
+        const rows = [['Order ID','Date','Customer','City','Payment','GST (INR)','Total (INR)','Status'], ...DCStore.state.orders.map(o => [o.id,o.date,o.customer,o.city,o.payment,o.gstAmount||0,o.total,o.status])];
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')], {type:'text/csv'})); a.download = 'getyourdc-sales-gst-report.csv'; a.click();
+      };
+
+      // 9. CONTENT & SETTINGS
+      function renderSettings() {
+        document.getElementById('st-about').value = DCStore.state.staticPages.about;
+        document.getElementById('st-faq').value = DCStore.state.staticPages.faq;
+        document.getElementById('st-ship').value = DCStore.state.staticPages.shipping;
+        document.getElementById('st-ret').value = DCStore.state.staticPages.returns;
+        const ss = DCStore.state.storeSettings;
+        document.getElementById('ss-brand').value = ss.brandName;
+        document.getElementById('ss-gst').value = ss.gstRate;
+        document.getElementById('ss-free').value = ss.freeShippingThreshold;
+        document.getElementById('ss-exp').value = ss.expressShippingFee;
+        document.getElementById('ss-pins').value = ss.serviceablePrefixes;
+        document.getElementById('adm-staff-list').innerHTML = DCStore.state.staffAccounts.map(s =>
+          `<div class="py-2.5 flex justify-between"><span><strong>${s.name}</strong> (${s.email}) — <span class="text-olive">${s.role}</span><span class="block text-[11px] text-muted">${s.perms}</span></span><span class="text-[10px] uppercase text-olive">Active</span></div>`).join('');
+      }
+      document.getElementById('set-static-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        DCStore.state.staticPages.about = document.getElementById('st-about').value;
+        DCStore.state.staticPages.faq = document.getElementById('st-faq').value;
+        DCStore.state.staticPages.shipping = document.getElementById('st-ship').value;
+        DCStore.state.staticPages.returns = document.getElementById('st-ret').value;
+        DCStore.save(); DCStore.showToast('Static pages updated live!');
+      });
+      document.getElementById('set-store-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ss = DCStore.state.storeSettings;
+        ss.brandName = document.getElementById('ss-brand').value.trim();
+        ss.gstRate = Number(document.getElementById('ss-gst').value);
+        ss.freeShippingThreshold = Number(document.getElementById('ss-free').value);
+        ss.expressShippingFee = Number(document.getElementById('ss-exp').value);
+        ss.serviceablePrefixes = document.getElementById('ss-pins').value.trim();
+        DCStore.save(); DCStore.showToast('Store, Shipping & GST settings saved!');
+      });
+
+      // Global inline input change handlers (Price, Stock, Order Status, Courier, AWB)
+      document.addEventListener('change', (e) => {
+        const d = e.target.dataset;
+        if (d.pprice) { const p = DCStore.state.products.find(x=>x.id===d.pprice); if (p) { p.price=Number(e.target.value); DCStore.save(); renderProducts(); DCStore.showToast('Base price updated live'); } }
+        if (d.page) { const p = DCStore.state.products.find(x=>x.id===d.page); if (p) { p.stockAge=e.target.value; DCStore.save(); renderProducts(); DCStore.showToast(`Marked as ${p.stockAge} stock`); } }
+        if (d.pdistype) { const p = DCStore.state.products.find(x=>x.id===d.pdistype); if (p) { p.customDiscountType=e.target.value; DCStore.save(); renderProducts(); DCStore.showToast('Product discount updated live'); } }
+        if (d.pdisval) { const p = DCStore.state.products.find(x=>x.id===d.pdisval); if (p) { p.customDiscountValue=Math.max(0,Number(e.target.value)); DCStore.save(); renderProducts(); DCStore.showToast('Product discount value updated live'); } }
+        if (d.pstock) { const p = DCStore.state.products.find(x=>x.id===d.pstock); if (p) { p.stock[d.sz]=Math.max(0,Number(e.target.value)); DCStore.logStock(`${p.id} (${d.sz})`, `=${p.stock[d.sz]}`, 'Manual edit', session.name); DCStore.save(); renderInventory(); DCStore.showToast('Stock updated live'); } }
+        if (d.ostatus) { const o = DCStore.state.orders.find(x=>x.id===d.ostatus); if (o) { o.status=e.target.value; DCStore.logActivity(session.name,`Order #${o.id} → ${o.status}`); DCStore.save(); renderDashboard(); DCStore.showToast(`Order #${o.id} status synced to customer`); } }
+        if (d.ocour) { const o = DCStore.state.orders.find(x=>x.id===d.ocour); if (o) { o.courier=e.target.value; DCStore.save(); DCStore.showToast('Courier assigned'); } }
+        if (d.oawb) { const o = DCStore.state.orders.find(x=>x.id===d.oawb); if (o) { o.awb=e.target.value.trim(); DCStore.save(); DCStore.showToast('Tracking ID updated'); } }
+      });
+
+      renderDashboard(); renderProducts(); renderInventory(); renderOrders(); renderCustomersAndSupport(); renderMarketing(); renderPayments(); renderSettings();
+    }
+  </script>
+</body>
+</html>

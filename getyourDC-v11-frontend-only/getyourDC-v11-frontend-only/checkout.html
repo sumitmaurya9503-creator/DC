@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — getyourDC</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-[1160px] mx-auto px-5 md:px-10 py-10 md:py-14">
+    <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1">Secure Checkout</p>
+    <h1 class="font-display text-3xl font-medium tracking-[-0.025em] mb-8">Address, Delivery & Payment</h1>
+
+    <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-7 space-y-8">
+        <!-- STEP 1: ADDRESS LINE 1 & 2 + PHONE & ALTERNATE PHONE -->
+        <section class="border border-hairline bg-white/60 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-lg font-medium">Step 1 — Delivery Address & Contact Numbers</h2>
+            <button id="toggle-new-addr" type="button" class="text-[11px] uppercase tracking-[0.12em] text-olive underline">+ Add New Address</button>
+          </div>
+          <div id="saved-addr-list" class="space-y-2.5 text-[13px]"></div>
+
+          <div id="new-addr-box" class="hidden pt-4 border-t border-hairline space-y-3 text-[13px]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-[10px] uppercase text-muted mb-1">Recipient Full Name *</label><input id="na-name" type="text" placeholder="Full Name" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+              <div><label class="block text-[10px] uppercase text-muted mb-1">Address Label</label><input id="na-label" type="text" value="Home" placeholder="Home / Office" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-[10px] uppercase text-muted mb-1">Phone Number (Primary) *</label><input id="na-phone" type="tel" placeholder="+91 98200 12345" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+              <div><label class="block text-[10px] uppercase text-muted mb-1">Alternate Phone Number</label><input id="na-alt-phone" type="tel" placeholder="+91 98200 67890" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            </div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Address Line 1 (Flat / House No., Building, Street) *</label><input id="na-line1" type="text" placeholder="Flat 402, Sea Breeze Residency" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            <div><label class="block text-[10px] uppercase text-muted mb-1">Address Line 2 (Area, Landmark, Locality)</label><input id="na-line2" type="text" placeholder="Near Pali Hill, Bandra West" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-[10px] uppercase text-muted mb-1">City *</label><input id="na-city" type="text" placeholder="Mumbai" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+              <div><label class="block text-[10px] uppercase text-muted mb-1">6-Digit Pincode *</label><input id="na-pin" type="text" maxlength="6" placeholder="400050" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            </div>
+            <button id="save-new-addr-btn" type="button" class="bg-ink text-alabaster hover:bg-olive px-5 py-2.5 text-[11px] uppercase tracking-[0.12em]">Save & Select Address</button>
+          </div>
+        </section>
+
+        <!-- STEP 2: DELIVERY OPTION -->
+        <section class="border border-hairline bg-white/60 p-6 space-y-3">
+          <h2 class="font-display text-lg font-medium">Step 2 — Delivery Option</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
+            <label class="flex items-start gap-3 border border-ink bg-stone/50 p-4 cursor-pointer">
+              <input type="radio" name="co-del" value="standard" checked class="accent-olive mt-0.5" />
+              <div>
+                <p class="font-medium">Standard Delivery</p>
+                <p class="text-[12px] text-muted mt-0.5">3–5 Business Days · <span id="std-fee-label" class="text-olive font-medium">FREE</span></p>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 border border-hairline p-4 cursor-pointer">
+              <input type="radio" name="co-del" value="express" class="accent-olive mt-0.5" />
+              <div>
+                <p class="font-medium">Express Air Delivery</p>
+                <p class="text-[12px] text-muted mt-0.5">1–2 Business Days · ₹149</p>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 3: PAYMENT + GST -->
+        <section class="border border-hairline bg-white/60 p-6 space-y-4">
+          <h2 class="font-display text-lg font-medium">Step 3 — Payment Method</h2>
+          <div class="space-y-2.5 text-[13px]">
+            <label class="flex items-center justify-between border border-ink bg-stone/50 px-4 py-3.5 cursor-pointer">
+              <span class="flex items-center gap-3"><input type="radio" name="co-pay" value="UPI" checked class="accent-olive" /> <strong>UPI</strong> (GPay, PhonePe, Paytm, BHIM)</span>
+              <span class="text-[10px] text-olive uppercase tracking-wider font-medium">One-Tap</span>
+            </label>
+            <label class="flex items-center justify-between border border-hairline px-4 py-3.5 cursor-pointer">
+              <span class="flex items-center gap-3"><input type="radio" name="co-pay" value="Card" class="accent-olive" /> <strong>Credit / Debit Card</strong> (Visa, RuPay, Mastercard)</span>
+            </label>
+            <label class="flex items-center justify-between border border-hairline px-4 py-3.5 cursor-pointer">
+              <span class="flex items-center gap-3"><input type="radio" name="co-pay" value="Net Banking" class="accent-olive" /> <strong>Net Banking</strong> (HDFC, ICICI, SBI, Axis)</span>
+            </label>
+            <label class="flex items-center justify-between border border-hairline px-4 py-3.5 cursor-pointer">
+              <span class="flex items-center gap-3"><input type="radio" name="co-pay" value="COD" class="accent-olive" /> <strong>Cash on Delivery (COD)</strong></span>
+            </label>
+          </div>
+
+          <div class="pt-3 border-t border-hairline">
+            <label class="flex items-center gap-2 text-[12.5px] cursor-pointer">
+              <input id="gst-toggle" type="checkbox" class="accent-olive" /> Need GST Invoice for Business? (Optional GSTIN)
+            </label>
+            <div id="gst-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+              <input id="co-gstin" type="text" placeholder="15-Digit GSTIN (e.g. 27ABCDE1234F1Z5)" class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px] uppercase" />
+              <input id="co-company" type="text" placeholder="Registered Business Name" class="bg-alabaster border border-hairline px-3 py-2 text-[12.5px]" />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="border border-hairline p-6 bg-white/70 space-y-4 lg:sticky lg:top-24">
+          <h2 class="font-display text-lg font-medium">Order Summary</h2>
+          <div id="co-items" class="divide-y divide-hairline text-[13px]"></div>
+          <div class="space-y-1.5 text-[13px] pt-3 border-t border-hairline">
+            <div class="flex justify-between text-muted"><span>Subtotal (After Product Discounts)</span><span id="co-sub" class="tabular-nums">₹0</span></div>
+            <div class="flex justify-between text-olive"><span>Bundle & Coupon Savings</span><span id="co-disc" class="tabular-nums">−₹0</span></div>
+            <div class="flex justify-between text-muted"><span>Delivery</span><span id="co-ship">FREE</span></div>
+            <div class="flex justify-between text-muted text-[12px]"><span>Included GST (<span id="co-gst-rate">12</span>%)</span><span id="co-gst" class="tabular-nums">₹0</span></div>
+            <div class="flex justify-between font-medium text-[16px] pt-2.5 border-t border-hairline"><span>Payable Total</span><span id="co-tot" class="tabular-nums">₹0</span></div>
+          </div>
+          <button type="submit" class="w-full bg-olive hover:bg-olive-dark text-alabaster py-4 text-[12px] font-medium uppercase tracking-[0.15em] transition-colors">
+            Place Order — <span id="co-btn-total">₹0</span>
+          </button>
+          <p class="text-[11px] text-center text-muted">256-bit Encrypted · Instant Email, SMS & WhatsApp Confirmation</p>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    if (DCStore.requireCustomerLogin('checkout.html')) {
+      DCStore.mountLayout('checkout');
+      const userRec = DCStore.getCurrentUserRecord();
+      let selectedAddrId = (DCStore.getActiveAddress(userRec))?.id || '';
+      let deliveryMode = 'standard';
+
+      function renderAddresses() {
+        const list = userRec.addresses || [];
+        document.getElementById('saved-addr-list').innerHTML = list.map(a => `
+          <label class="flex items-start gap-3 border p-4 cursor-pointer ${a.id === selectedAddrId ? 'border-ink bg-stone/50' : 'border-hairline'}">
+            <input type="radio" name="co-addr" value="${a.id}" ${a.id === selectedAddrId ? 'checked' : ''} class="accent-olive mt-1" />
+            <div class="space-y-0.5">
+              <p class="font-medium">${a.name} <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-stone ml-1">${a.label}</span></p>
+              <p class="text-ink/85 text-[12.5px]"><strong>Address Line 1:</strong> ${a.addressLine1 || a.line || ''}</p>
+              ${a.addressLine2 ? `<p class="text-muted text-[12.5px]"><strong>Address Line 2:</strong> ${a.addressLine2}</p>` : ''}
+              <p class="text-muted text-[12px]">${a.city} — ${a.pin}</p>
+              <p class="text-muted text-[12px]"><strong>Phone:</strong> ${a.phone}${a.altPhone ? ` · <strong>Alt Phone:</strong> ${a.altPhone}` : ''}</p>
+            </div>
+          </label>`).join('');
+      }
+      renderAddresses();
+
+      document.getElementById('saved-addr-list').addEventListener('change', (e) => {
+        if (e.target.name === 'co-addr') {
+          selectedAddrId = e.target.value;
+          DCStore.state.selectedAddressId = selectedAddrId;
+          DCStore.save();
+          renderAddresses();
+        }
+      });
+
+      document.getElementById('toggle-new-addr').addEventListener('click', () => {
+        document.getElementById('new-addr-box').classList.toggle('hidden');
+      });
+
+      document.getElementById('save-new-addr-btn').addEventListener('click', () => {
+        const name = document.getElementById('na-name').value.trim();
+        const label = document.getElementById('na-label').value.trim() || 'New';
+        const phone = document.getElementById('na-phone').value.trim();
+        const altPhone = document.getElementById('na-alt-phone').value.trim();
+        const addressLine1 = document.getElementById('na-line1').value.trim();
+        const addressLine2 = document.getElementById('na-line2').value.trim();
+        const city = document.getElementById('na-city').value.trim();
+        const pin = document.getElementById('na-pin').value.trim();
+        if (!name || !phone || !addressLine1 || !city || !pin) {
+          DCStore.showToast('Please fill Name, Phone, Address Line 1, City & Pincode');
+          return;
+        }
+        const newAddr = { id: 'ADDR-' + Date.now(), label, name, phone, altPhone, addressLine1, addressLine2, city, pin, isDefault: false };
+        userRec.addresses = userRec.addresses || [];
+        userRec.addresses.push(newAddr);
+        selectedAddrId = newAddr.id;
+        DCStore.state.selectedAddressId = newAddr.id;
+        DCStore.save();
+        document.getElementById('new-addr-box').classList.add('hidden');
+        renderAddresses();
+        DCStore.showToast('Address Line 1, Line 2 & Phone numbers saved!');
+      });
+
+      function renderSummary() {
+        const t = DCStore.calculateBagTotals(deliveryMode);
+        document.getElementById('std-fee-label').textContent = t.subtotal >= t.threshold ? 'FREE' : DCStore.formatINR(DCStore.state.storeSettings.standardShippingFee);
+        document.getElementById('co-sub').textContent = DCStore.formatINR(t.subtotal);
+        document.getElementById('co-disc').textContent = `−${DCStore.formatINR(t.bundleDiscount + t.promoDiscount)}`;
+        document.getElementById('co-ship').textContent = t.shipping === 0 ? 'FREE' : DCStore.formatINR(t.shipping);
+        document.getElementById('co-gst-rate').textContent = t.gstRate;
+        document.getElementById('co-gst').textContent = DCStore.formatINR(t.gstIncluded);
+        document.getElementById('co-tot').textContent = DCStore.formatINR(t.finalTotal);
+        document.getElementById('co-btn-total').textContent = DCStore.formatINR(t.finalTotal);
+
+        document.getElementById('co-items').innerHTML = DCStore.state.bag.length
+          ? DCStore.state.bag.map(i => {
+              const p = DCStore.state.products.find(x => x.id === i.productId);
+              if (!p) return '';
+              const pr = DCStore.getPricing(p);
+              return `<div class="py-2.5 flex justify-between gap-2">
+                <span>${p.name} (${i.size} ×${i.qty})</span>
+                <span class="tabular-nums text-right">${DCStore.formatINR(pr.finalPrice * i.qty)} ${pr.oldPrice ? `<span class="text-[11px] text-muted line-through ml-1">${DCStore.formatINR(pr.oldPrice * i.qty)}</span>` : ''}</span>
+              </div>`;
+            }).join('')
+          : '<p class="py-4 text-muted">Your bag is empty. <a href="shop.html" class="underline text-ink">Shop Drop 04</a>.</p>';
+      }
+      renderSummary();
+
+      document.querySelectorAll('input[name="co-del"]').forEach(r => {
+        r.addEventListener('change', (e) => { deliveryMode = e.target.value; renderSummary(); });
+      });
+      document.getElementById('gst-toggle').addEventListener('change', (e) => {
+        document.getElementById('gst-fields').classList.toggle('hidden', !e.target.checked);
+      });
+
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!DCStore.state.bag.length) { DCStore.showToast('Your bag is empty'); return; }
+        const addr = (userRec.addresses || []).find(a => a.id === selectedAddrId) || userRec.addresses?.[0];
+        const payment = document.querySelector('input[name="co-pay"]:checked').value;
+        const t = DCStore.calculateBagTotals(deliveryMode);
+
+        const itemsList = [];
+        DCStore.state.bag.forEach(i => {
+          const p = DCStore.state.products.find(x => x.id === i.productId);
+          if (!p) return;
+          const pr = DCStore.getPricing(p);
+          itemsList.push({ productId: p.id, name: p.name, color: p.color, size: i.size, qty: i.qty, price: pr.finalPrice });
+          if (p.stock && typeof p.stock[i.size] === 'number') {
+            p.stock[i.size] = Math.max(0, p.stock[i.size] - i.qty);
+            DCStore.logStock(`${p.id} (${i.size})`, `-${i.qty}`, 'Customer order placed', 'System');
+          }
+        });
+
+        const newId = `DC-${4093 + DCStore.state.orders.length}`;
+        const awb = `BD${Math.floor(10000000 + Math.random() * 89999999)}IN`;
+        const expDays = deliveryMode === 'express' ? 2 : 4;
+        const expDate = new Date(Date.now() + expDays * 86400000).toLocaleDateString('en-IN', { month: 'short', day: '2-digit', year: 'numeric' });
+        const todayStr = new Date().toLocaleDateString('en-IN', { month: 'short', day: '2-digit', year: 'numeric' });
+
+        DCStore.state.orders.unshift({
+          id: newId,
+          customer: addr ? addr.name : userRec.name,
+          email: userRec.email,
+          phone: addr ? addr.phone : userRec.phone,
+          altPhone: addr ? (addr.altPhone || '') : '',
+          addressLine1: addr ? (addr.addressLine1 || addr.line || '') : '',
+          addressLine2: addr ? (addr.addressLine2 || '') : '',
+          city: addr ? addr.city : 'Mumbai',
+          pin: addr ? addr.pin : '',
+          address: DCStore.formatAddressLines(addr),
+          itemsList,
+          items: itemsList.map(it => `${it.name} (${it.size} ×${it.qty})`).join(', '),
+          deliveryType: deliveryMode === 'express' ? 'Express' : 'Standard',
+          payment,
+          paymentStatus: payment === 'COD' ? 'Pending COD' : 'Settled',
+          subtotal: t.subtotal,
+          discount: t.bundleDiscount + t.promoDiscount,
+          shipping: t.shipping,
+          gstAmount: t.gstIncluded,
+          gstin: document.getElementById('co-gstin').value.trim(),
+          total: t.finalTotal,
+          status: 'Confirmed',
+          courier: deliveryMode === 'express' ? 'BlueDart Air' : 'Delhivery',
+          awb,
+          expectedDelivery: expDate,
+          date: todayStr
+        });
+
+        userRec.loyaltyPoints = (userRec.loyaltyPoints || 0) + Math.round(t.finalTotal / 20);
+        if (t.coupon) t.coupon.uses = (t.coupon.uses || 0) + 1;
+
+        DCStore.state.bag = [];
+        DCStore.state.appliedCouponCode = null;
+        DCStore.logActivity('Checkout', `New Order #${newId} (${DCStore.formatINR(t.finalTotal)}) via ${payment}.`);
+        DCStore.save();
+        window.location.href = `order-success.html?id=${encodeURIComponent(newId)}`;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Bag — getyourDC</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-[1200px] mx-auto px-5 md:px-10 py-12 md:py-16">
+    <h1 class="font-display text-3xl md:text-4xl font-medium tracking-[-0.025em] mb-8">Shopping Bag</h1>
+
+    <div id="cart-empty" class="hidden py-20 text-center border border-hairline">
+      <p class="font-display text-xl mb-2">Your bag is currently empty</p>
+      <p class="text-[13px] text-muted mb-6">Explore Drop 04 heavyweight tees, cargos, and hoodies.</p>
+      <a href="shop.html" class="inline-block bg-olive text-alabaster px-7 py-3 text-[12px] uppercase tracking-[0.14em]">Shop Drop 04</a>
+    </div>
+
+    <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="p-4 bg-stone/60 border border-hairline">
+          <p id="cart-shipping-text" class="text-[13px] mb-2"></p>
+          <div class="w-full h-1.5 bg-hairline"><div id="cart-shipping-bar" class="h-full bg-olive transition-all duration-300" style="width:0%"></div></div>
+        </div>
+
+        <div id="cart-items-list" class="divide-y divide-hairline border-t border-b border-hairline"></div>
+
+        <!-- Delivery Address Line 1 & 2 + Primary & Alternate Phone No. right inside Bag -->
+        <section id="delivery-contact" class="border border-hairline bg-white/65 p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.15em] text-olive font-medium">Delivery Details</p>
+              <h2 class="font-display text-lg font-medium">Address Line 1 & 2 · Phone & Alternate Phone</h2>
+            </div>
+            <button id="cart-toggle-addr-form" type="button" class="text-[11px] uppercase tracking-[0.12em] underline text-olive">+ Add / Edit Address</button>
+          </div>
+
+          <div id="cart-saved-addrs" class="space-y-2 text-[12.5px]"></div>
+
+          <form id="cart-new-addr-form" class="hidden pt-4 border-t border-hairline space-y-3 text-[13px]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Full Name *</label><input id="ca-name" type="text" required placeholder="Recipient Name" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+              <div><label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Address Label</label><input id="ca-label" type="text" value="Home" placeholder="Home / Office" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Phone Number *</label><input id="ca-phone" type="tel" required placeholder="+91 98200 12345" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+              <div><label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Alternate Phone Number</label><input id="ca-alt-phone" type="tel" placeholder="+91 98200 67890 (Optional)" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            </div>
+            <div><label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Address Line 1 (Flat / House No., Building, Street) *</label><input id="ca-line1" type="text" required placeholder="Flat 402, Sea Breeze Residency" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            <div><label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Address Line 2 (Area, Landmark, Locality)</label><input id="ca-line2" type="text" placeholder="Near Pali Hill, Bandra West" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-[10px] uppercase tracking-wider text-muted mb-1">City *</label><input id="ca-city" type="text" required placeholder="Mumbai" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+              <div><label class="block text-[10px] uppercase tracking-wider text-muted mb-1">6-Digit Pincode *</label><input id="ca-pin" type="text" maxlength="6" required placeholder="400050" class="w-full bg-alabaster border border-hairline px-3 py-2" /></div>
+            </div>
+            <button type="submit" class="bg-ink text-alabaster hover:bg-olive px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors">Save & Use This Address</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="border border-hairline p-6 space-y-5 bg-white/60 lg:sticky lg:top-24">
+          <h2 class="font-display text-lg font-medium">Price Summary</h2>
+          <form id="cart-promo-form" class="flex gap-2">
+            <input id="cart-promo-input" type="text" placeholder="Coupon code (DCFIRST / DROP04)" class="flex-1 bg-alabaster border border-hairline px-3 py-2 text-[13px] uppercase focus:outline-none focus:border-ink" />
+            <button type="submit" class="border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.12em] hover:bg-ink hover:text-alabaster">Apply</button>
+          </form>
+          <p id="cart-promo-msg" class="hidden text-[12px]"></p>
+
+          <div class="space-y-2 text-[13px] pt-2 border-t border-hairline">
+            <div class="flex justify-between text-muted"><span>Total Original Price</span><span id="c-mrp" class="tabular-nums line-through">₹0</span></div>
+            <div class="flex justify-between text-olive"><span>Product & Category Discounts</span><span id="c-mrp-disc" class="tabular-nums">−₹0</span></div>
+            <div id="c-bundle-row" class="hidden flex justify-between text-olive"><span>Utility Pairing Bundle</span><span>−₹199</span></div>
+            <div id="c-promo-row" class="hidden flex justify-between text-olive"><span id="c-promo-label">Coupon</span><span id="c-promo-val">−₹0</span></div>
+            <div class="flex justify-between text-muted"><span>Delivery</span><span id="c-shipping">FREE</span></div>
+            <div class="flex justify-between font-medium text-ink text-[15px] pt-3 border-t border-hairline"><span>Total (incl. GST)</span><span id="c-total" class="tabular-nums">₹0</span></div>
+          </div>
+
+          <div class="bg-stone/60 p-3 text-[12px] text-ink/80 flex items-center gap-2">
+            <i data-lucide="truck" class="w-4 h-4 text-olive shrink-0"></i>
+            <span>Estimated Delivery: 2–4 Days (Express available at checkout)</span>
+          </div>
+
+          <a href="checkout.html" class="block w-full text-center bg-olive hover:bg-olive-dark text-alabaster py-4 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors">
+            Proceed to Checkout →
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    if (DCStore.requireCustomerLogin('cart.html')) {
+      DCStore.mountLayout('cart');
+      const uRec = DCStore.getCurrentUserRecord();
+
+      function renderCartAddresses() {
+        const list = uRec.addresses || [];
+        const active = DCStore.getActiveAddress(uRec);
+        document.getElementById('cart-saved-addrs').innerHTML = list.map(a => `
+          <label class="flex items-start gap-3 border p-3.5 cursor-pointer ${active && a.id === active.id ? 'border-ink bg-stone/50' : 'border-hairline'}">
+            <input type="radio" name="cart-addr" value="${a.id}" ${active && a.id === active.id ? 'checked' : ''} class="accent-olive mt-1" />
+            <div class="space-y-0.5">
+              <p class="font-medium">${a.name} <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-stone ml-1">${a.label}</span></p>
+              <p class="text-ink/85"><strong>Line 1:</strong> ${a.addressLine1 || a.line || ''}</p>
+              ${a.addressLine2 ? `<p class="text-muted"><strong>Line 2:</strong> ${a.addressLine2}</p>` : ''}
+              <p class="text-muted">${a.city} — ${a.pin}</p>
+              <p class="text-muted"><strong>Phone:</strong> ${a.phone}${a.altPhone ? ` · <strong>Alt Phone:</strong> ${a.altPhone}` : ''}</p>
+            </div>
+          </label>`).join('');
+      }
+
+      document.getElementById('cart-saved-addrs').addEventListener('change', (e) => {
+        if (e.target.name === 'cart-addr') {
+          DCStore.state.selectedAddressId = e.target.value;
+          DCStore.save();
+          renderCartAddresses();
+          DCStore.showToast('Delivery address selected');
+        }
+      });
+
+      document.getElementById('cart-toggle-addr-form').addEventListener('click', () => {
+        document.getElementById('cart-new-addr-form').classList.toggle('hidden');
+      });
+
+      document.getElementById('cart-new-addr-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newAddr = {
+          id: 'ADDR-' + Date.now(),
+          label: document.getElementById('ca-label').value.trim() || 'Home',
+          name: document.getElementById('ca-name').value.trim(),
+          phone: document.getElementById('ca-phone').value.trim(),
+          altPhone: document.getElementById('ca-alt-phone').value.trim(),
+          addressLine1: document.getElementById('ca-line1').value.trim(),
+          addressLine2: document.getElementById('ca-line2').value.trim(),
+          city: document.getElementById('ca-city').value.trim(),
+          pin: document.getElementById('ca-pin').value.trim(),
+          isDefault: false
+        };
+        uRec.addresses = uRec.addresses || [];
+        uRec.addresses.push(newAddr);
+        DCStore.state.selectedAddressId = newAddr.id;
+        DCStore.save();
+        e.target.reset();
+        e.target.classList.add('hidden');
+        renderCartAddresses();
+        DCStore.showToast('New address & phone numbers saved!');
+      });
+
+      function renderCartPage() {
+        const emptyEl = document.getElementById('cart-empty');
+        const contentEl = document.getElementById('cart-content');
+        if (DCStore.state.bag.length === 0) {
+          emptyEl.classList.remove('hidden'); contentEl.classList.add('hidden'); return;
+        }
+        emptyEl.classList.add('hidden'); contentEl.classList.remove('hidden');
+
+        const t = DCStore.calculateBagTotals();
+        document.getElementById('cart-shipping-bar').style.width = `${Math.min(100, Math.round((t.subtotal / t.threshold) * 100))}%`;
+        document.getElementById('cart-shipping-text').textContent = t.subtotal >= t.threshold
+          ? 'You’ve unlocked FREE standard delivery across India!'
+          : `Add ${DCStore.formatINR(t.threshold - t.subtotal)} more for free shipping.`;
+
+        document.getElementById('cart-items-list').innerHTML = DCStore.state.bag.map(item => {
+          const p = DCStore.state.products.find(x => x.id === item.productId);
+          if (!p) return '';
+          const pr = DCStore.getPricing(p);
+          return `
+            <div class="py-5 flex gap-5">
+              <a href="product.html?id=${p.id}" class="shrink-0"><img src="${p.image}" alt="${p.name}" class="w-20 h-24 object-cover bg-stone" /></a>
+              <div class="flex-1 flex flex-col justify-between">
+                <div class="flex justify-between gap-3">
+                  <div>
+                    <a href="product.html?id=${p.id}" class="font-medium text-[14px] hover:text-olive">${p.name} — ${p.color}</a>
+                    <p class="text-[12px] text-muted mt-0.5">${p.gender} · ${p.fabric} · Size ${item.size}</p>
+                    ${pr.hasAdminDiscount ? `<p class="text-[11px] text-olive mt-0.5 font-medium">★ ${pr.discountLabel} (${pr.discountPct}% OFF)</p>` : ''}
+                  </div>
+                  <div class="text-right tabular-nums">
+                    <p class="font-semibold text-[14.5px] ${pr.hasAdminDiscount ? 'text-olive' : 'text-ink'}">${DCStore.formatINR(pr.finalPrice * item.qty)}</p>
+                    ${pr.oldPrice ? `<p class="text-[11.5px] text-muted line-through">${DCStore.formatINR(pr.oldPrice * item.qty)}</p>` : ''}
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+                  <div class="inline-flex items-center border border-hairline">
+                    <button type="button" onclick="DCStore.updateBagQty('${item.key}', -1); renderCartPage();" class="px-3 py-1 hover:bg-stone">−</button>
+                    <span class="px-3 text-[13px] tabular-nums">${item.qty}</span>
+                    <button type="button" onclick="DCStore.updateBagQty('${item.key}', 1); renderCartPage();" class="px-3 py-1 hover:bg-stone">+</button>
+                  </div>
+                  <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.1em]">
+                    <button type="button" onclick="DCStore.moveBagItemToWishlist('${item.key}'); renderCartPage();" class="text-olive hover:underline">Move to Wishlist</button>
+                    <button type="button" onclick="DCStore.removeFromBag('${item.key}'); renderCartPage();" class="text-muted hover:text-ink underline">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('c-mrp').textContent = DCStore.formatINR(t.mrpTotal);
+        document.getElementById('c-mrp-disc').textContent = `−${DCStore.formatINR(t.mrpDiscount)}`;
+        document.getElementById('c-bundle-row').classList.toggle('hidden', t.bundleDiscount === 0);
+        document.getElementById('c-promo-row').classList.toggle('hidden', t.promoDiscount === 0);
+        if (t.coupon) {
+          document.getElementById('c-promo-label').textContent = `Coupon ${t.coupon.code}`;
+          document.getElementById('c-promo-val').textContent = `−${DCStore.formatINR(t.promoDiscount)}`;
+        }
+        document.getElementById('c-shipping').textContent = t.shipping === 0 ? 'FREE' : DCStore.formatINR(t.shipping);
+        document.getElementById('c-total').textContent = DCStore.formatINR(t.finalTotal);
+      }
+
+      document.getElementById('cart-promo-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = DCStore.applyCouponCode(document.getElementById('cart-promo-input').value);
+        const msg = document.getElementById('cart-promo-msg');
+        msg.classList.remove('hidden');
+        msg.textContent = res.msg;
+        msg.className = res.ok ? 'text-[12px] text-olive' : 'text-[12px] text-red-700';
+        if (res.ok) renderCartPage();
+      });
+
+      window.renderCartPage = renderCartPage;
+      renderCartAddresses();
+      renderCartPage();
+    }
+  </script>
+</body>
+</html>

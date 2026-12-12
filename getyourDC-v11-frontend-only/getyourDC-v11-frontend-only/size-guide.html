@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Size & Fabric Guide — getyourDC</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+  <main class="max-w-[960px] mx-auto px-5 md:px-10 py-12 md:py-16 space-y-10">
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1.5">Fit & Craft</p>
+      <h1 class="font-display text-3xl md:text-4xl font-medium tracking-[-0.025em]">Size & Fabric Guide</h1>
+      <p class="text-[14px] text-muted mt-2 max-w-xl">Drop 04 pieces are cut in a relaxed, boxy streetwear silhouette with dropped shoulders. Order your true size for the intended drape.</p>
+    </div>
+    <div class="overflow-x-auto border border-hairline bg-white/60">
+      <table class="w-full text-left text-[13px] border-collapse">
+        <thead><tr class="border-b border-hairline bg-stone/60 text-[11px] uppercase tracking-[0.12em] text-muted"><th class="py-3.5 px-5">Size</th><th class="py-3.5 px-5">Chest (in)</th><th class="py-3.5 px-5">Length (in)</th><th class="py-3.5 px-5">Shoulder (in)</th><th class="py-3.5 px-5">Cargo Waist (in)</th></tr></thead>
+        <tbody class="divide-y divide-hairline tabular-nums">
+          <tr><td class="py-3.5 px-5 font-medium">S</td><td class="py-3.5 px-5">42</td><td class="py-3.5 px-5">27.5</td><td class="py-3.5 px-5">20</td><td class="py-3.5 px-5">28–30</td></tr>
+          <tr><td class="py-3.5 px-5 font-medium">M</td><td class="py-3.5 px-5">44</td><td class="py-3.5 px-5">28.5</td><td class="py-3.5 px-5">21</td><td class="py-3.5 px-5">31–32</td></tr>
+          <tr><td class="py-3.5 px-5 font-medium">L</td><td class="py-3.5 px-5">46</td><td class="py-3.5 px-5">29.5</td><td class="py-3.5 px-5">22</td><td class="py-3.5 px-5">33–34</td></tr>
+          <tr><td class="py-3.5 px-5 font-medium">XL</td><td class="py-3.5 px-5">48</td><td class="py-3.5 px-5">30.5</td><td class="py-3.5 px-5">23</td><td class="py-3.5 px-5">35–36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="border border-hairline p-6 bg-white/50"><p class="font-display text-lg font-medium mb-2">240 GSM French Terry</p><p class="text-[13px] text-muted leading-relaxed">Bio-washed, pre-shrunk combed cotton across our Boxy Tees.</p></div>
+      <div class="border border-hairline p-6 bg-white/50"><p class="font-display text-lg font-medium mb-2">380 GSM Loop-Back</p><p class="text-[13px] text-muted leading-relaxed">Heavyweight double-lined drawstring-free terry for our Bone Hoodies.</p></div>
+      <div class="border border-hairline p-6 bg-white/50"><p class="font-display text-lg font-medium mb-2">100% Brushed Twill</p><p class="text-[13px] text-muted leading-relaxed">Articulated knee darts and gusseted pockets on our Utility Cargos.</p></div>
+    </div>
+  </main>
+  <div id="dc-footer-host"></div>
+  <script src="js/store.js"></script>
+  <script>DCStore.mountLayout('size');</script>
+</body>
+</html>

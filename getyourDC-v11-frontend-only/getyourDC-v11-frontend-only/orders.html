@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders & Tracking — getyourDC</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-[1140px] mx-auto px-5 md:px-10 py-10 md:py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1">Order History & Live Sync</p>
+        <h1 class="font-display text-3xl md:text-4xl font-medium tracking-[-0.025em]">My Orders</h1>
+      </div>
+      <a href="account.html" class="text-[12px] uppercase tracking-[0.14em] underline text-muted hover:text-ink">Go to My Account →</a>
+    </div>
+
+    <div id="orders-container" class="space-y-5"></div>
+  </main>
+
+  <!-- Rate & Review Modal -->
+  <div id="review-modal" class="hidden fixed inset-0 z-[70] bg-black/45 flex items-center justify-center p-4">
+    <form id="review-form" class="bg-alabaster border border-hairline max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-display text-xl font-medium">Rate & Review Item</h3>
+        <button type="button" onclick="document.getElementById('review-modal').classList.add('hidden')" class="text-muted hover:text-ink">✕</button>
+      </div>
+      <p id="rev-prod-label" class="text-[12px] text-muted"></p>
+      <input type="hidden" id="rev-pid" />
+      <div>
+        <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Rating</label>
+        <select id="rev-rating" class="w-full bg-white border border-hairline px-3 py-2 text-[13px]">
+          <option value="5">★★★★★ (5 — Loved it)</option>
+          <option value="4">★★★★☆ (4 — Great)</option>
+          <option value="3">★★★☆☆ (3 — Good)</option>
+          <option value="2">★★☆☆☆ (2 — Fair)</option>
+          <option value="1">★☆☆☆☆ (1 — Poor)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Your Review</label>
+        <textarea id="rev-text" rows="3" required placeholder="Share fit, GSM feel, and delivery feedback..." class="w-full bg-white border border-hairline px-3 py-2 text-[13px]"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-olive text-alabaster py-3 text-[11px] uppercase tracking-[0.14em]">Submit Review</button>
+    </form>
+  </div>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    if (DCStore.requireCustomerLogin('orders.html')) {
+      DCStore.mountLayout('orders');
+      const steps = ['Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
+
+      function renderOrders() {
+        const list = DCStore.state.orders;
+        document.getElementById('orders-container').innerHTML = list.map(o => {
+          const idx = steps.indexOf(o.status);
+          const isCancelled = o.status === 'Cancelled';
+          const isRet = o.status.includes('Return') || o.status === 'Refunded';
+          const canCancel = (o.status === 'Confirmed' || o.status === 'Packed');
+          const canReturn = o.status === 'Delivered';
+          const firstPid = o.itemsList?.[0]?.productId || 'boxy-tee-charcoal';
+
+          return `
+            <div class="border border-hairline bg-white/65 p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
+                <div>
+                  <span class="font-display text-lg font-medium">#${o.id}</span>
+                  <span class="text-[12px] text-muted ml-2">${o.date} · ${o.payment} · ${o.courier} (${o.deliveryType || 'Standard'})</span>
+                </div>
+                <span class="text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 border ${isCancelled ? 'border-red-300 text-red-700' : 'border-olive/40 text-olive'}">${o.status}</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13.5px]">
+                <p class="text-ink/90">${o.items}</p>
+                <p class="font-display font-medium text-[15px] tabular-nums shrink-0">${DCStore.formatINR(o.total)}</p>
+              </div>
+
+              <!-- Live 5-Step Tracking Timeline -->
+              ${isCancelled ? `<p class="text-[12px] text-red-700">This order was cancelled. Any prepaid amount is queued in Refund Log.</p>` : `
+              <div class="grid grid-cols-5 gap-1.5 pt-1">
+                ${steps.map((s, i) => `
+                  <div class="text-center">
+                    <div class="h-1.5 ${(!isRet && i <= idx) ? 'bg-olive' : 'bg-hairline'} mb-1"></div>
+                    <span class="text-[9.5px] uppercase tracking-wider ${(!isRet && i <= idx) ? 'text-ink font-medium' : 'text-muted'}">${s}</span>
+                  </div>`).join('')}
+              </div>`}
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-hairline text-[11px] uppercase tracking-[0.1em]">
+                <span class="text-muted font-mono">AWB: ${o.awb} · ETA: ${o.expectedDelivery || 'Updated'}</span>
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <button type="button" onclick="DCStore.openPrintableInvoice('${o.id}','invoice')" class="underline text-ink hover:text-olive">Download Invoice</button>
+                  <button type="button" onclick="reorderOrder('${o.id}')" class="underline text-ink hover:text-olive">Reorder</button>
+                  <button type="button" onclick="openReviewModal('${firstPid}','${o.items.replace(/'/g, '')}')" class="underline text-olive">Rate & Review</button>
+                  ${canCancel ? `<button type="button" onclick="cancelOrder('${o.id}')" class="text-red-700 underline">Cancel Order</button>` : ''}
+                  ${canReturn ? `<button type="button" onclick="requestReturn('${o.id}')" class="bg-ink text-alabaster px-3 py-1.5 hover:bg-olive">Return / Exchange</button>` : ''}
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      window.cancelOrder = function(id) {
+        const o = DCStore.state.orders.find(x => x.id === id);
+        if (!o) return;
+        o.status = 'Cancelled';
+        if (o.payment !== 'COD') {
+          DCStore.state.refundLogs.unshift({ id: 'REF-' + Math.floor(100 + Math.random()*900), orderId: o.id, customer: o.customer, method: `${o.payment} Refund`, amount: o.total, status: 'Initiated', date: 'Today' });
+        }
+        DCStore.logActivity('Customer', `Cancelled Order #${id}.`);
+        DCStore.save(); renderOrders(); DCStore.showToast(`Order #${id} cancelled`);
+      };
+
+      window.requestReturn = function(id) {
+        const o = DCStore.state.orders.find(x => x.id === id);
+        if (!o) return;
+        const reason = prompt('Reason for Return / Size Exchange:', 'Need next size up') || 'Size Exchange';
+        o.status = 'Return Requested';
+        DCStore.state.returns.unshift({
+          id: 'RET-' + Math.floor(200 + Math.random()*800),
+          orderId: o.id, customer: o.customer, reason, amount: o.total, status: 'Pending Review', date: 'Today'
+        });
+        DCStore.logActivity('Customer', `Return/Exchange requested for #${id} (${reason}).`);
+        DCStore.save(); renderOrders(); DCStore.showToast(`Return/Exchange synced to Admin for #${id}`);
+      };
+
+      window.reorderOrder = function(id) {
+        const o = DCStore.state.orders.find(x => x.id === id);
+        if (!o) return;
+        const list = (o.itemsList && o.itemsList.length) ? o.itemsList : [{ productId: 'boxy-tee-charcoal', size: 'M' }];
+        list.forEach(it => DCStore._pushToBagDirect(it.productId, it.size));
+        DCStore.updateHeaderBadges();
+        DCStore.showToast(`Re-added items from #${id} to bag`);
+        DCStore.openBagDrawer();
+      };
+
+      window.openReviewModal = function(pid, label) {
+        document.getElementById('rev-pid').value = pid;
+        document.getElementById('rev-prod-label').textContent = label;
+        document.getElementById('review-modal').classList.remove('hidden');
+      };
+
+      document.getElementById('review-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = DCStore.state.currentUser;
+        DCStore.state.reviews.unshift({
+          id: 'REV-' + Date.now(),
+          productId: document.getElementById('rev-pid').value,
+          customer: u.name,
+          city: 'Mumbai',
+          rating: Number(document.getElementById('rev-rating').value),
+          text: document.getElementById('rev-text').value.trim(),
+          status: 'Pending Moderation',
+          date: 'Today'
+        });
+        DCStore.logActivity('Customer', `Submitted product review (awaiting Admin moderation).`);
+        DCStore.save();
+        document.getElementById('review-text').value = '';
+        document.getElementById('review-modal').classList.add('hidden');
+        DCStore.showToast('Review submitted! Visible on product once approved in Admin.');
+      });
+
+      renderOrders();
+    }
+  </script>
+</body>
+</html>

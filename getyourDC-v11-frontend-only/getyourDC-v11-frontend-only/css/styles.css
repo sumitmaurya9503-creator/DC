@@ -1,0 +1,110 @@
+/* getyourDC (Dashing Clothes) — Editorial Design System v7 */
+:root {
+  --alabaster: #F7F5F0;
+  --stone: #EFECE6;
+  --ink: #161614;
+  --muted: #6E6C66;
+  --olive: #2E4A35;
+  --olive-dark: #223828;
+  --hairline: #E4E0D8;
+}
+
+body {
+  background-color: var(--alabaster);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.product-card .product-img {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.product-card:hover .product-img {
+  transform: scale(1.045);
+}
+.product-card .quick-add-bar {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.product-card:hover .quick-add-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.editorial-card {
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+.editorial-card:hover {
+  border-color: #161614;
+  background-color: rgba(255, 255, 255, 0.85);
+  transform: translateY(-2px);
+}
+
+.cat-tile img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cat-tile:hover img {
+  transform: scale(1.05);
+}
+
+details summary::-webkit-details-marker { display: none; }
+details[open] summary .acc-plus { transform: rotate(45deg); }
+.acc-plus { transition: transform 200ms ease; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.fade-in { animation: fadeIn 220ms ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dcMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.dc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dcMarquee 34s linear infinite;
+}
+.dc-marquee-track:hover { animation-play-state: paused; }
+
+
+/* Multi-level Category Hover Dropdown & Nested Size Chart Flyout */
+.dc-cat-trigger .dc-cat-menu {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+.dc-cat-trigger:hover .dc-cat-menu,
+.dc-cat-trigger:focus-within .dc-cat-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.dc-cat-row .dc-size-flyout {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+.dc-cat-row:hover .dc-size-flyout,
+.dc-cat-row:focus-within .dc-size-flyout {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About, Policies & Support — getyourDC</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-[1000px] mx-auto px-5 md:px-10 py-12 md:py-16">
+    <p class="text-[11px] uppercase tracking-[0.16em] text-olive mb-1.5">getyourDC · Information & Policies</p>
+    <h1 class="font-display text-3xl md:text-4xl font-medium tracking-[-0.025em] mb-8">Brand & Customer Policies</h1>
+
+    <div class="flex flex-wrap gap-2 pb-6 border-b border-hairline mb-8 text-[12px]">
+      <a href="#about" class="px-3 py-1.5 border border-hairline hover:border-ink">About Us</a>
+      <a href="#contact" class="px-3 py-1.5 border border-hairline hover:border-ink">Contact</a>
+      <a href="#faq" class="px-3 py-1.5 border border-hairline hover:border-ink">FAQ</a>
+      <a href="#shipping" class="px-3 py-1.5 border border-hairline hover:border-ink">Shipping Policy</a>
+      <a href="#returns" class="px-3 py-1.5 border border-hairline hover:border-ink">Return & Refund Policy</a>
+      <a href="#privacy" class="px-3 py-1.5 border border-hairline hover:border-ink">Privacy</a>
+      <a href="#terms" class="px-3 py-1.5 border border-hairline hover:border-ink">Terms</a>
+    </div>
+
+    <div class="space-y-8 text-[14px] leading-relaxed">
+      <section id="about" class="border border-hairline bg-white/55 p-6"><h2 class="font-display text-xl font-medium mb-2">About Us</h2><p id="sp-about" class="text-ink/85 whitespace-pre-line"></p></section>
+      <section id="contact" class="border border-hairline bg-white/55 p-6 space-y-4">
+        <h2 class="font-display text-xl font-medium">Contact Us</h2>
+        <p id="sp-contact" class="text-ink/85 whitespace-pre-line"></p>
+        <form id="contact-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <input type="text" required placeholder="Your Name" class="bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+          <input type="email" required placeholder="Your Email" class="bg-alabaster border border-hairline px-3 py-2 text-[13px]" />
+          <textarea rows="2" required placeholder="Message..." class="sm:col-span-2 bg-alabaster border border-hairline px-3 py-2 text-[13px]"></textarea>
+          <button type="submit" class="sm:col-span-2 bg-olive text-alabaster py-2.5 text-[11px] uppercase tracking-[0.14em]">Send Message</button>
+        </form>
+      </section>
+      <section id="faq" class="border border-hairline bg-white/55 p-6"><h2 class="font-display text-xl font-medium mb-2">Frequently Asked Questions (FAQ)</h2><p id="sp-faq" class="text-ink/85 whitespace-pre-line"></p></section>
+      <section id="shipping" class="border border-hairline bg-white/55 p-6"><h2 class="font-display text-xl font-medium mb-2">Shipping Policy</h2><p id="sp-shipping" class="text-ink/85 whitespace-pre-line"></p></section>
+      <section id="returns" class="border border-hairline bg-white/55 p-6"><h2 class="font-display text-xl font-medium mb-2">Return & Refund Policy</h2><p id="sp-returns" class="text-ink/85 whitespace-pre-line"></p></section>
+      <section id="privacy" class="border border-hairline bg-white/55 p-6"><h2 class="font-display text-xl font-medium mb-2">Privacy Policy</h2><p id="sp-privacy" class="text-ink/85 whitespace-pre-line"></p></section>
+      <section id="terms" class="border border-hairline bg-white/55 p-6"><h2 class="font-display text-xl font-medium mb-2">Terms & Conditions</h2><p id="sp-terms" class="text-ink/85 whitespace-pre-line"></p></section>
+    </div>
+  </main>
+
+  <div id="dc-footer-host"></div>
+  <script src="js/store.js"></script>
+  <script>
+    DCStore.mountLayout('pages');
+    const sp = DCStore.state.staticPages;
+    ['about','contact','faq','shipping','returns','privacy','terms'].forEach(k => {
+      document.getElementById('sp-' + k).textContent = sp[k] || '';
+    });
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault(); e.target.reset();
+      DCStore.showToast('Message received! Our Mumbai support desk will reply within 24h.');
+    });
+  </script>
+</body>
+</html>

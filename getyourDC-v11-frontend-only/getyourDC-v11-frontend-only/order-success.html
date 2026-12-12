@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — getyourDC</title>
+  <meta name="description" content="getyourDC (Dashing Clothes) — Heavyweight Indian streetwear for Men, Women & Kids." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            stone: '#EFECE6',
+            ink: '#161614',
+            muted: '#6E6C66',
+            olive: '#2E4A35',
+            'olive-dark': '#223828',
+            hairline: '#E4E0D8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink selection:bg-olive selection:text-alabaster">
+  <div id="dc-header-host"></div>
+
+  <main class="max-w-2xl mx-auto px-5 py-14 md:py-20">
+    <div class="border border-hairline bg-white/75 p-8 md:p-10 text-center space-y-6">
+      <div class="w-14 h-14 rounded-full bg-olive text-alabaster flex items-center justify-center mx-auto">
+        <i data-lucide="check" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.18em] text-olive mb-1">Order Placed Successfully</p>
+        <h1 id="os-id" class="font-display text-3xl md:text-4xl font-medium">Order #DC-4093</h1>
+        <p id="os-eta" class="text-[14px] text-muted mt-2"></p>
+      </div>
+
+      <!-- Notification Confirmation Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 text-[11px] uppercase tracking-[0.1em]">
+        <span class="px-3 py-1 bg-stone border border-hairline text-olive">✓ Email Sent</span>
+        <span class="px-3 py-1 bg-stone border border-hairline text-olive">✓ SMS Sent</span>
+        <span class="px-3 py-1 bg-stone border border-hairline text-olive">✓ WhatsApp Update Active</span>
+      </div>
+
+      <!-- Order Summary Card -->
+      <div id="os-summary" class="text-left border border-hairline bg-alabaster p-5 space-y-2 text-[13px]"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="orders.html" class="bg-olive hover:bg-olive-dark text-alabaster px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors">Track Order</a>
+        <button id="os-inv-btn" type="button" class="border border-hairline hover:border-ink px-6 py-3.5 text-[11px] uppercase tracking-[0.14em]">Download Invoice</button>
+        <a href="shop.html" class="border border-ink hover:bg-stone px-7 py-3.5 text-[11px] uppercase tracking-[0.14em] transition-colors">Continue Shopping</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="dc-footer-host"></div>
+
+  <script src="js/store.js"></script>
+  <script>
+    if (DCStore.requireCustomerLogin('order-success.html')) {
+      DCStore.mountLayout('orders');
+      const id = new URLSearchParams(window.location.search).get('id');
+      const ord = DCStore.state.orders.find(o => o.id === id) || DCStore.state.orders[0];
+      if (ord) {
+        document.getElementById('os-id').textContent = `Order #${ord.id}`;
+        document.getElementById('os-eta').textContent = `Expected Delivery: ${ord.expectedDelivery || '3–5 Days'} via ${ord.courier} (${ord.deliveryType || 'Standard'})`;
+        document.getElementById('os-summary').innerHTML = `
+          <div class="flex justify-between"><span class="text-muted">Items</span><span class="font-medium text-right max-w-xs">${ord.items}</span></div>
+          <div class="flex justify-between gap-4"><span class="text-muted shrink-0">Address Line 1</span><span class="text-right">${ord.addressLine1 || ord.address || ord.city}</span></div>
+          ${ord.addressLine2 ? `<div class="flex justify-between gap-4"><span class="text-muted shrink-0">Address Line 2</span><span class="text-right">${ord.addressLine2}</span></div>` : ''}
+          <div class="flex justify-between gap-4"><span class="text-muted shrink-0">Phone / Alt Phone</span><span class="text-right">${ord.phone || ''}${ord.altPhone ? ' · Alt: ' + ord.altPhone : ''}</span></div>
+          <div class="flex justify-between"><span class="text-muted">Payment</span><span>${ord.payment} (${ord.paymentStatus || 'Settled'})</span></div>
+          <div class="flex justify-between"><span class="text-muted">Tracking ID (AWB)</span><span class="font-mono">${ord.awb}</span></div>
+          <div class="flex justify-between pt-2 border-t border-hairline font-medium text-[15px]"><span>Total Paid</span><span>${DCStore.formatINR(ord.total)}</span></div>`;
+        document.getElementById('os-inv-btn').addEventListener('click', () => DCStore.openPrintableInvoice(ord.id, 'invoice'));
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
